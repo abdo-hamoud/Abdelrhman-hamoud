@@ -16,9 +16,40 @@ window.projectViews=(g,body,gallery)=>{
  const set=()=>wa.href='https://wa.me/?text='+encodeURIComponent(g.client+' · '+shareProject(g.client));set();wa.onclick=set;
  gallery.querySelectorAll('figure').forEach(f=>{const h=add(f,'div','phoneTop',g.client.split(' - ')[0]);f.prepend(h);const a=add(f,'div','phoneIcons','♡　◯　↗');a.setAttribute('aria-hidden','true');f.querySelector('img').after(a)});
 };
+const bar=add(document.body,'div','readBar');function progress(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,scrollY/max)):0)+')'}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);addEventListener('load',progress);
+if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+ const grid=$('creativeProjectsGrid');
+ grid.addEventListener('pointermove',e=>{let card=e.target.closest('.creative-project-card');if(!card)return;
+ const r=card.getBoundingClientRect();card.style.setProperty('--tilt','perspective(900px) rotateY('+((e.clientX-r.left)/r.width*8-4)+'deg) rotateX('+(4-(e.clientY-r.top)/r.height*8)+'deg) translateY(-3px)')});
+ grid.addEventListener('pointerout',e=>{let card=e.target.closest('.creative-project-card');if(card&&!card.contains(e.relatedTarget))card.style.removeProperty('--tilt')});
+}
+const head=document.querySelector('.creative-projects-head'),rail=add(head.parentNode,'div','brandRail');head.after(rail);
+const marks=[['cms_1794920858217',50,91,31],['cms_1794919512645',50,90,34],['cue_1',50,89,44],['aw_1',50,10,28],['hp_1',88,10,23],['cvo_1',50,9,23],['endo_1',50,11,30],['surg_1',50,90,29],['mind_1',10,8,16]];
+const logos=add(rail,'div','marks');logos.dir='ltr';
+for(const [id,x,y,w] of marks){
+ const p=posts.find(p=>p.id===id);if(!p||!p.img.startsWith('assets/'))continue;
+ const mark=add(logos,'span','brandMark');mark.title=p.client;
+ const im=add(mark,'img');im.alt=p.client;im.loading='lazy';im.onload=()=>{const wide=im.naturalWidth/im.naturalHeight;
+ im.style.cssText='width:'+10000/w+'%;left:'+(50-x*100/w)+'%;top:'+(50-y*100/w/wide*1.35)+'%'};im.onerror=()=>mark.remove();im.src=p.img;
+}
+const clone=logos.cloneNode(false);clone.setAttribute('aria-hidden','true');rail.append(clone);
+function repeat(){clone.replaceChildren(...[...logos.children].map(x=>x.cloneNode(true)))}
+new MutationObserver(repeat).observe(logos,{subtree:true,childList:true,attributes:true});repeat();
+let stop=button(rail,'Ⅱ',()=>{const paused=rail.classList.toggle('paused');stop.textContent=paused?'▶':'Ⅱ';stop.setAttribute('aria-pressed',String(paused))});stop.setAttribute('aria-label','إيقاف أو تشغيل الحركة / Pause or resume');
+const examples=[['cms_1794920858217','عروض العناية بالبشرة في عيادة د. ندى','Just got paid? Time for a little pampering at Dr. Nada’s clinic.','Skincare offers at Dr. Nada’s clinic'],['hp_1','الأكل والتوتر ممكن يأثروا على القولون العصبي','It’s not just food that can trigger IBS.','Food and stress may affect IBS'],['surg_1','فرط التعرق وتأثيره على الثقة بالنفس','Excess sweating goes beyond embarrassment. It can affect your confidence.','How excessive sweating affects confidence']].filter(a=>posts.some(p=>p.id===a[0]));
+const compare=add(head.parentNode,'div','hookLab');$('creativeProjectsGrid').after(compare);compare.hidden=!examples.length;
+let at=0;
+function hooks(){if(!examples.length)return;
+compare.replaceChildren();const [id,before,afterEn,beforeEn]=examples[at],p=posts.find(p=>p.id===id);
+const top=add(compare,'div','kitRow');add(top,'h3','',t('من الجملة للهوك','From brief to hook'));button(top,t('مثال تاني ←','Next example →'),()=>{at=(at+1)%examples.length;hooks()});
+const row=add(compare,'div','pair');for(const [label,value] of [[t('قبل · صياغة للتوضيح','Before · illustrative'),t(before,beforeEn)],[t('بعد · من الكابشن','After · adapted from Arabic'),t(p.copy.split(/[\n\v]/)[0],afterEn)]]){
+ const box=add(row,'div');add(box,'small','',label);add(box,'p','',value)}
+ add(compare,'a','',t('شوف التصميم والكابشن ↗','See the original post ↗')).href='/?design='+encodeURIComponent(id)+(en()?'&lang=en':'')
+}
 const pdf=button($('shareSet'),'PDF',()=>pickPDF());
 const qr=add($('shareSet'),'a','kitButton');qr.href='/hamoud-qr.png';qr.download='Hamoud-QR.png';
-function localize(){pdf.textContent=t('اختار مشاريع للـ PDF','Build a PDF');qr.textContent=t('تحميل QR ↓','Download QR ↓')}
+function localize(){pdf.textContent=t('اختار مشاريع للـ PDF','Build a PDF');qr.textContent=t('تحميل QR ↓','Download QR ↓');hooks()}
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});localize();
 window.pickPDF=()=>{
  const dialog=add(document.body,'dialog','pickDialog');dialog.onclose=()=>dialog.remove();
