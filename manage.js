@@ -28,7 +28,7 @@ function select(c,id){
  client=c;const group=posts.filter(p=>p.client===c);current=id===null?null:group.find(p=>p.id===id)||group[0];const p=group[0];
  $('brand').replaceChildren(...[...new Set(posts.map(x=>x.client))].map(x=>new Option(x,x)));$('brand').value=c;
  $('client').value=c;$('ar').value=p?.clientAr||'';$('sector').value=p?.sector||'other';$('market').value=p?.market||'Egypt';
- $('title').value=current?.title||'';$('eng').value=current?.titleEn||'';$('caption').value=current?.copy||'';$('image').value='';
+ $('title').value=current?.title||'';$('eng').value=current?.titleEn||'';$('captionEn').value=current?.copyEn||'';$('caption').value=current?.copy||'';$('image').value='';
  $('image').required=!current;$('remove').hidden=!p;$('del').hidden=!current;$('add').hidden=!current;
  $('preview').hidden=!current;$('preview').src=current?.img||'/hamoud-qr.png';
  $('list').replaceChildren();group.forEach(post=>{let b=document.createElement('button');b.type='button';b.className=current===post?'selected':'';let im=new Image();im.src=post.img;im.alt=post.title;b.append(im);b.onclick=()=>{if(leave())select(c,post.id)};$('list').append(b)});dirty=false
@@ -57,7 +57,7 @@ $('edit').onsubmit=e=>{e.preventDefault();run(async()=>{
  }
  if(!img)throw Error('اختار صورة.');
  const info={client:c,clientAr:$('ar').value.trim()||c,market:$('market').value,sector:$('sector').value,sectorAr:$('sector').selectedOptions[0].text,marketAr:$('market').selectedOptions[0].text};
- const post={...current,...info,img,title,titleEn:$('eng').value.trim()||title,copy:$('caption').value,id:current?.id||'cms_'+Date.now()};
+ const post={...current,...info,img,title,titleEn:$('eng').value.trim()||title,copy:$('caption').value,copyEn:$('captionEn').value.trim(),id:current?.id||'cms_'+Date.now()};
  const next=posts.map(p=>p===current?post:p.client===client?{...p,...info}:p);if(!current)next.push(post);
  const brands=data.PUBLIC_BRANDS.map(b=>b.client===client?{...b,...info}:b);if(!brands.some(b=>b.client===c))brands.push({...info,hidden:false});
  await save(next,c,post.id,brands)

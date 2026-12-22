@@ -38,7 +38,7 @@ window.flipWork=(card,g,open)=>{
  if(quiet.matches||!card.animate){open();return}
  if(flipping){open();return}
  flipping=true;
- const back=document.createElement('span');back.className='flipBack';back.textContent=ar()?g.posts[0].clientAr||g.client:g.client;card.append(back);
+ const back=document.createElement('span');back.className='flipBack';back.textContent=ar()?g.posts[0].clientAr||g.client:portfolioText.name(g.client);card.append(back);
  const anim=card.animate([{transform:'perspective(900px) rotateY(0deg)'},{transform:'perspective(900px) rotateY(-90deg)',offset:.45},{transform:'perspective(900px) rotateY(-180deg)'}],{duration:430,easing:'ease-in-out',fill:'forwards'});
  anim.finished.then(()=>{if(card.isConnected&&$('creativeCaseModal').hidden&&location.hash==='#project='+card.dataset.layoutProject)open()}).catch(()=>{}).finally(()=>{flipping=false;anim.cancel();back.remove()})
 };
@@ -65,8 +65,8 @@ if('IntersectionObserver'in window){
 }
 function contact(p,design){
  const a=document.createElement('a');a.className='kitButton discuss';a.target='_blank';a.rel='noopener noreferrer';
- const name=ar()?p.clientAr||p.client:p.client;
- const link=new URL('/',location.origin);if(design)link.searchParams.set('design',p.id);else link.hash='project='+encodeURIComponent(p.client);
+ const name=ar()?p.clientAr||p.client:portfolioText.name(p.client);
+ const link=new URL('/',location.origin);if(!ar())link.searchParams.set('lang','en');if(design)link.searchParams.set('design',p.id);else link.hash='project='+encodeURIComponent(p.client);
  const msg=design?t('أهلًا يا عبدالرحمن، عجبني تصميم «'+p.title+'» من مشروع '+name+' وعايز أتكلم معاك عن فكرة لمشروعي.','Hi Abdelrahman, I liked this post for '+name+' and would like to discuss an idea for my project.'):t('أهلًا يا عبدالرحمن، شوفت شغلك مع '+name+' وحابب نتكلم عن مشروع مشابه.','Hi Abdelrahman, I saw your work for '+name+' and would like to discuss a similar project.');
  a.href='https://wa.me/201204910549?text='+encodeURIComponent(msg+'\n'+link.href);a.textContent=t('كلّمني عن الفكرة ↗','Discuss on WhatsApp ↗');return a
 }

@@ -40,9 +40,9 @@ function applySelection(){
 function quickPage(){
  const q=$('quickPage');q.hidden=false;document.documentElement.classList.add('quick');
  const works=['cvo_1','aura_3','cms_1794920858217','mind_4','cue_4','hp_5'].map(id=>posts.find(p=>p.id===id)).filter(Boolean);
- const slides=works.map(p=>({img:p.img,title:(en()?p.titleEn:p.title)||p.title,copy:p.copy,dir:'auto',id:p.id}));
+ const slides=works.map(p=>({img:p.img,title:(en()?p.titleEn:p.title)||p.title,copy:portfolioText.copy(p),dir:'auto',id:p.id}));
  works.forEach((p,i)=>{
- const b=document.createElement('button'),im=new Image();im.src=p.img;im.alt=p.title||'';b.append(im,document.createTextNode(p.client.split(' - ')[0]));b.onclick=()=>{window.quickSlides(slides,i,b);chime();eventLog('project',p.client)};$('qWork').append(b)
+ const b=document.createElement('button'),im=new Image();im.src=p.img;im.alt=portfolioText.title(p)||'';b.append(im,document.createTextNode(portfolioText.name(p.client).split(' - ')[0]));b.onclick=()=>{window.quickSlides(slides,i,b);chime();eventLog('project',p.client)};$('qWork').append(b)
  });
  $('fullSite').href=addr();$('qLang').href=en()?'/?quick=1':'/?quick=1&lang=en';
  on('shareQuick','click',e=>copy(e.currentTarget,addr({quick:1})))
