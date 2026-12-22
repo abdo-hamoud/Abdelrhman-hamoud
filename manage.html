@@ -1,12 +1,44 @@
-<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>حمود | إدارة المشاريع</title>
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>حمود | إدارة الموقع</title>
 <style>
 *{box-sizing:border-box}body{background:#f5f4fa;color:#211936;margin:0;font:16px/1.8 Arial,sans-serif}main{max-width:900px;margin:auto;padding:22px}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}a{color:#623ab3}section,form{background:white;border:1px solid #e1dcf0;border-radius:20px;padding:22px;margin:16px 0}label{display:block;margin:10px 0}button,input,textarea,select{font:inherit;border:1px solid #d3cbe7;border-radius:10px;padding:8px 14px;color:inherit;background:white}input,textarea,select{display:block;width:100%}button{cursor:pointer;font-weight:bold}button:disabled{opacity:.6}.primary{background:#633bbb;color:white}.danger{color:#a42f42}#login{max-width:450px;margin:7vh auto}#status{position:sticky;top:0;background:#fff0e7;border-radius:10px;padding:10px;z-index:2}#status:empty{display:none}img{max-width:125px;max-height:145px;object-fit:contain}#list{display:flex;gap:6px;overflow:auto;padding:8px}#list button{min-width:84px;padding:4px}#list img{width:76px;height:84px}#list .selected{border:2px solid #623ab3}textarea{min-height:160px}footer{padding-bottom:24px}
-</style>
-<main><header><h2>حمود / إدارة المشاريع</h2><a href="/">الموقع ↗</a></header>
+[hidden]{display:none!important}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#efeafe,#fff6f3) fixed}
+main{max-width:1120px;padding:clamp(12px,3vw,30px)}button:hover{border-color:#633bbb}
+#modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:20px}
+#sitePreview{width:100%;height:58vh;border:1px solid #d3cbe7;border-radius:14px}
+#customList nav{border-top:1px solid #eee7fa;padding:14px 0;overflow-wrap:anywhere}
+#customList strong{flex:1;min-width:100px}
+#dLang{width:auto}#sample:empty{display:none}#selectedText{min-height:88px}
+#desktop{font-size:14px}#login{box-shadow:0 18px 56px #47277712}
+</style><link rel="stylesheet" href="/sections.css">
+<main><header><h2>حمود / إدارة الموقع</h2><a id="desktop" download="Hamoud-CMS.url">تنزيل اختصار سطح المكتب لويندوز ↓</a><a href="/" target="_blank" rel="noopener">الموقع ↗</a></header>
 <p id="status" role="status"></p>
 <form id="login"><h2>دخول صاحب الموقع</h2><label>البريد الإلكتروني<input type="email" id="email" required autocomplete="username" dir="ltr"></label><label>كلمة مرور حساب الموقع<input id="pass" type="password" required autocomplete="current-password" dir="ltr"></label><button class="primary">دخول</button></form>
 <div id="editor" hidden>
 <nav><a href="https://supabase.com/dashboard/project/vbtnshafykocfootqvaz/explorer/notebook/ed20d923-bf23-4415-a953-fc96fb63269d" target="_blank" rel="noopener">إحصائيات الروابط</a><a href="https://supabase.com/dashboard/project/vbtnshafykocfootqvaz/explorer/notebook/b6698a6e-f2d2-4223-905a-1b94b67be532" target="_blank" rel="noopener">تفاعلات التصميمات</a><button id="out">خروج</button></nav>
+<nav id="modes"><button data-mode="sections">الأقسام والفيديوهات</button><button data-mode="direct">تعديل مباشر</button><button data-mode="projects">المشاريع والتصميمات</button></nav>
+<div id="sections" hidden>
+<section><nav><h2>أقسام الموقع</h2><button id="createSection" class="primary">+ قسم جديد</button></nav>
+<p>الأقسام الجديدة بتظهر قبل «تواصل» بالترتيب اللي تختاره. أي تعديل بيتنشر لما تدوس حفظ ونشر.</p>
+<div id="customList"></div></section>
+<form id="sectionEdit" hidden>
+<h3>محتوى القسم</h3>
+<label>اسم القسم<input id="sTitle" maxlength="120" required placeholder="مثلاً فيديوهات صورتها" dir="auto"></label>
+<label>الاسم بالإنجليزي<input id="sEn" maxlength="120" dir="ltr"></label>
+<label>وصف أو محتوى القسم<textarea id="sBody" maxlength="6000" dir="auto"></textarea></label>
+<label>المحتوى بالإنجليزي<textarea id="sBodyEn" maxlength="6000" dir="ltr"></textarea></label>
+<label>روابط الفيديوهات، كل رابط في سطر (اختياري)<textarea id="sLinks" dir="ltr" placeholder="https://youtu.be/…"></textarea></label>
+<p>يوتيوب وVimeo وروابط MP4 وWebM المباشرة بتشتغل هنا لو المصدر بيسمح. الريلز وباقي الروابط بتفتح في صفحة جديدة. استخدم روابط عامة تبدأ بـ https://.</p>
+<label>مكانه بين الأقسام المضافة<select id="sOrder"></select></label>
+<label>العرض<select id="sState"><option value="visible">ظاهر للزوار</option><option value="hidden">مخفي من العرض</option></select></label>
+<p>المحتوى المخفي متاح في بيانات الصفحة. ما تضيفش بيانات خاصة. لو سبت الترجمة فاضية هيظهر النص العربي.</p>
+<nav><button type="button" id="previewSection">معاينة</button><button class="primary">حفظ ونشر</button><button type="button" id="discardSection">إلغاء</button><button class="danger" type="button" id="deleteSection">حذف القسم</button></nav>
+<div id="sample"></div></form></div>
+<div id="direct" hidden><section><nav><h2>تعديل مباشر</h2><select id="dLang"><option value="ar">عربي</option><option value="en">English</option></select></nav>
+<p>اختار جملة محددة بالإطار البنفسجي في المعاينة. التعديل بيخص اللغة المعروضة بس. استخدم تبويب المشاريع لتعديل الكابشنات.</p>
+<iframe id="sitePreview" title="اختيار النص من الموقع"></iframe>
+<form id="textEdit" hidden><select id="part" aria-label="اختيار سطر"></select><label>النص المختار<textarea id="selectedText" dir="auto" required maxlength="4000"></textarea></label><nav><button class="primary">حفظ ونشر</button><button type="button" id="cancelText">إلغاء</button></nav></form></section></div>
+<div id="projects" hidden>
 <section><label>اختار مشروع<select id="brand"></select></label><nav><button id="new">+ مشروع جديد</button><button id="remove" class="danger">حذف المشروع من العرض</button></nav></section>
 <form id="edit">
 <label>اسم المشروع<input id="client" maxlength="90" required dir="auto"></label><label>الاسم بالعربي<input id="ar" maxlength="95"></label>
@@ -20,5 +52,5 @@
 <label>الكابشن بالإنجليزي (اختياري)<textarea id="captionEn" dir="ltr" maxlength="16000"></textarea></label><label>الكابشن<textarea id="caption" dir="auto" maxlength="16000"></textarea></label>
 <p>الحفظ بينشر بيانات المشروع والتصميم المفتوح. احفظ قبل ما تختار تصميم تاني.</p>
 <nav><button class="primary">حفظ ونشر</button><button type="button" id="del" class="danger">حذف التصميم من العرض</button></nav>
-</form></div><footer>الصور المنشورة عامة. حذف التصميم بيشيله من الموقع وبيحتفظ بالصورة في التخزين.</footer></main>
-<script src="/manage.js"></script></html>
+</form></div></div><footer>الصور المنشورة عامة. حذف التصميم بيشيله من الموقع وبيحتفظ بالصورة في التخزين.</footer></main>
+<script src="/sections.js"></script><script src="/manage.js"></script></html>

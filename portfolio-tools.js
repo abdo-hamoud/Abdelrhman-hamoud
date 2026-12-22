@@ -97,7 +97,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 (()=>{
- if(!window.crypto?.randomUUID||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||location.protocol!=='https:')return;
+ if(window.top!==window||!window.crypto?.randomUUID||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||location.protocol!=='https:')return;
  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Africa/Cairo'}).format(new Date());
  function identifier(storage,name){
   let val=crypto.randomUUID();
