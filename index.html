@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <meta content="Abdelrahman Hamoud — creative content creator and copywriter. Explore selected brand campaigns, content strategy, and social copywriting projects." name="description">
-<meta content="#f9f5ff" name="theme-color">
+<meta content="#FAF8F5" name="theme-color">
 <title>Abdelrahman Hamoud | Creative Portfolio</title>
 <!-- The Tailwind utilities are embedded below so the admin UI works offline. -->
 <style id="offlineTailwindUtilities">
@@ -3345,7 +3345,7 @@ html body #heroNameTitle {font-size:clamp(24px,3vw,40px)!important;font-weight:8
 <meta property="og:url" content="https://abdelrhmanhamoud.vercel.app/">
 <meta property="og:title" content="عبدالرحمن حمود | Creative Portfolio">
 <meta property="og:description" content="أعمال عبدالرحمن حمود في كتابة الإعلانات وصناعة المحتوى والتخطيط للحملات في مصر والسعودية والإمارات.">
-<meta property="og:image" content="https://abdelrhmanhamoud.vercel.app/portfolio-share.jpg?v=2">
+<meta property="og:image" content="https://abdelrhmanhamoud.vercel.app/portfolio-share.jpg?v=3">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="عبدالرحمن حمود | Content Creator &amp; Copywriter">
 <meta name="twitter:card" content="summary_large_image">
@@ -3405,6 +3405,73 @@ html[lang=en] .creative-about-grid>div:last-child>div:first-child,html[lang=en] 
 #creativeProjectsGrid .creative-project-art{grid-template-rows:minmax(0,1fr)}
 @media(max-width:520px){#experienceSection .ces-role-marker{width:30px;height:30px;font-size:10px}#navBrandRole{font-size:10px}#siteEnd nav{gap:14px}}
 #siteEnd .emailLink{font:500 13px Poppins,sans-serif;display:inline-block;max-width:100%;overflow-wrap:anywhere;margin-top:8px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+</style><style id="hamoud-colors">
+html:root{
+ --coal:#111111;--navy:#081C24;--orange:#FF6838;--gold:#C8A96B;--aqua:#00C9B7;--cream:#FAF8F5;--ivory:#F5F2EB;--snow:#F4F8F9;--night:#171522;--graphite:#252525;--petrol:#126E75;
+ --ink:var(--navy);--paper:var(--cream);--card:var(--snow);--quiet:#42585a;--accent:var(--petrol);--rule:#126e7533;
+ --pf-violet:var(--accent)!important;--pf-coral:var(--orange)!important;--pf-dark:var(--navy)!important;--pf-light:var(--cream)!important;
+ --color-brand-300:var(--aqua);--color-brand-400:var(--accent);--color-brand-500:var(--accent);--color-brand-600:var(--petrol);--color-obsidian-900:var(--navy);--color-obsidian-800:var(--night);
+ --color-slate-900:var(--ink);--color-slate-600:var(--quiet);--color-slate-500:var(--quiet);--color-slate-400:var(--quiet)
+}
+html:root.dark{--ink:var(--snow);--paper:var(--navy);--card:var(--night);--quiet:#c4d4d4;--accent:var(--aqua);--rule:#c8a96b4d}
+body{background:var(--card)!important;color:var(--ink)!important}
+body .hero-glow{background:radial-gradient(ellipse at 15% 0%,#c8a96b24,transparent 48%),radial-gradient(ellipse at 93% 15%,#00c9b715,transparent 56%)!important}
+body>header.glass-nav,#portfolioMobileDock,#contactModal>div{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--rule)!important;box-shadow:0 5px 22px #081c2412!important}
+#navShowcase,#themeToggleBtn,#langToggleBtn,.copy-link-btn{background:color-mix(in srgb,var(--accent) 10%,var(--paper))!important;color:var(--accent)!important;border-color:var(--rule)!important}
+#openContactModalBtn,.creative-banner .creative-primary,#contactSection #contactWhatsAppBtn,#experienceSection .ces-thinking-link{background:var(--orange)!important;color:var(--coal)!important;border-color:transparent!important;box-shadow:none!important}
+#floatChat,#portfolioMobileDock button.active,#creativeProjectsSection .creative-filter.is-active,#pfSearchReset,#canvaLandingLink,#canvaStrategyLink,#contactWhatsAppSendBtn,#heroSection button:has(#heroExploreBtn){background:var(--petrol)!important;color:var(--snow)!important;border-color:var(--petrol)!important;box-shadow:none!important}
+.dark :is(#floatChat,#portfolioMobileDock button.active,#creativeProjectsSection .creative-filter.is-active,#pfSearchReset,#canvaLandingLink,#canvaStrategyLink,#contactWhatsAppSendBtn,#heroSection button:has(#heroExploreBtn)){background:var(--aqua)!important;color:var(--navy)!important;border-color:transparent!important}
+#scrollMeter{background:linear-gradient(90deg,var(--orange),var(--gold),var(--aqua))}
+#heroSection,#heroSection .creative-about-grid{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--rule)!important;box-shadow:0 14px 40px #081c2411!important}
+#heroSection .creative-banner{background:linear-gradient(125deg,var(--cream),var(--ivory) 52%,#126e751a),var(--snow)!important;color:var(--ink)}
+.dark #heroSection .creative-banner{background:radial-gradient(ellipse at 98% 98%,#126e7570,transparent 63%),linear-gradient(125deg,var(--coal),var(--navy))!important}
+#heroSection :is(.creative-statement,.creative-identity,.creative-eyebrow,.creative-secondary,.creative-section-index){color:var(--ink)!important}
+#heroSection :is(.creative-orbit,.creative-bottom,.creative-secondary,.creative-bio-header){border-color:var(--rule)!important}
+#heroSection .orbit-two{border-color:#c8a96b59!important}
+#heroSection .creative-bio-header{background:var(--card)!important;color:var(--accent)!important}
+#heroSection :is(.creative-descriptor,.creative-side-note,#heroBioText),#navBrandRole,#siteEnd p{color:var(--quiet)!important}
+#heroSection :is(.creative-kicker,.outline-word,#heroSubtitle),#strategySection .uppercase,#creativeProjectsSection .creative-eyebrow,#experienceSection :is(.ces-role-kicker,.ces-job,.ces-overline,.ces-skill-icon,.ces-highlight-num,.ces-stamp),#siteEnd a:hover{color:var(--accent)!important}
+#heroSection :is(.creative-kicker span,.creative-identity span,.creative-statement em),#experienceSection .ces-stamp strong{color:var(--orange)!important}
+#heroSection .live-dot{background:var(--orange)!important;box-shadow:0 0 0 5px #ff68381a!important}
+#heroSection .creative-secondary:hover{background:var(--card)!important}
+#heroSection .blur-3xl{background:transparent!important}
+#portraitDisplayFrame{background:var(--graphite)!important}
+#heroNameTitle span{background:none!important;color:var(--accent)!important;-webkit-text-fill-color:var(--accent)}
+#heroSection :is(#heroStatusBadge,#heroMarketsBadge,.news-stat-card,button:has(#heroPrintBtn),button:has(#heroStrategyBtn)){background:var(--card)!important;color:var(--ink)!important;border-color:var(--rule)!important}
+#heroSection .news-stat-card>div:first-child{color:var(--accent)!important}
+#experienceSection,#creativeProjectsSection{--ces-txt:var(--ink)!important;--ces-muted:var(--quiet)!important;--ces-stroke:var(--rule)!important;--ces-card:var(--card)!important;--cp-card:var(--card)!important;--cp-ink:var(--ink)!important;--cp-muted:var(--quiet)!important;--cp-accent:var(--accent)!important;--cp-stroke:var(--rule)!important;background:var(--paper)!important;border-color:var(--rule)!important;color:var(--ink)!important}
+#experienceSection .ces-stamp{border-color:var(--gold)}
+#experienceSection .ces-thinking,#contactSection{background:linear-gradient(130deg,var(--navy),var(--coal) 78%,var(--graphite))!important;color:var(--ivory)!important;border-color:var(--rule)!important}
+#experienceSection .ces-thinking :is(.ces-thinking-icon,.ces-overline),#contactSection :is(.contact-kicker,.contact-heading em){color:var(--gold)!important}
+#experienceSection .ces-thinking p,#contactSection :is(.contact-description,.contact-cta.secondary,.contact-number,.contact-foot p){color:var(--snow)!important}
+#experienceSection .ces-role:first-child .ces-role-marker{background:var(--gold);color:var(--coal)}
+#experienceSection .ces-current-dot,#contactSection .contact-kicker:before{background:var(--aqua);box-shadow:none}
+#experienceSection .ces-skill:hover{border-color:var(--accent)}
+#contactSection{--ct-line:#c8a96b61!important;--ct-text:var(--ivory)!important}
+#contactSection .contact-ghost{color:#c8a96b0d}
+#creativeProjectsGrid .creative-project-art{background:linear-gradient(135deg,var(--graphite),var(--coal))!important}
+#creativeProjectsGrid button:nth-child(even) .creative-project-art{background:linear-gradient(135deg,var(--petrol),var(--navy))!important}
+#creativeProjectsGrid .creative-project-art img{background:var(--navy)!important}
+#creativeProjectsGrid .creative-project-card:hover{box-shadow:0 12px 30px #081c2424!important;border-color:var(--accent)}
+#pfSearchTools,#pfSearchTools :is(input,select),#contactModal :is(input,textarea,select){color:var(--ink)!important;background:var(--card)!important;border-color:var(--rule)!important}
+#pfSearchTools label,#pfSearchStatus{color:var(--quiet)!important}
+#creativeCaseModal .creative-case-panel,#pfFullscreenGallery{background:var(--navy)!important;color:var(--snow)!important}
+#creativeCaseModal :is(figure,figcaption,.public-case-note),#pfFullscreenGallery .pf-gallery-copy{background:var(--night)!important;color:var(--snow)!important}
+#creativeCaseModal :is(.public-post-title,.creative-case-tags span),#pfFullscreenGallery :is(h3,.pf-gallery-counter){color:var(--gold)!important}
+#creativeCaseModal .public-post-copy,#pfGalleryCopy{color:var(--snow)!important}
+#strategySection .rounded-3xl{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--rule)!important}
+#siteEnd{border-color:var(--rule)}
+:focus-visible{outline-color:var(--accent)!important}
+#strategySection .rounded-full,#heroSection span:has(>#heroDegreeBadge),#heroSection div:has(>#heroDegreeBadge){color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 9%,var(--paper))!important;border-color:var(--rule)!important}
+#strategySection .rounded-xl:not(a,button),#copyBriefBtn{color:var(--ink)!important;background:var(--card)!important;border-color:var(--rule)!important}
+#creativeCaseModal button,#pfFullscreenGallery button{background:var(--petrol)!important;color:var(--snow)!important;border-color:var(--petrol)!important}
+#creativeCaseModal button.creative-case-backdrop{background:transparent!important}
+#creativeCaseModal .creative-case-tags span{background:var(--graphite)!important;border-color:#c8a96b44}
+#pfFullscreenGallery .pf-gallery-bar{background:var(--coal)}
+#contactModal :is(input,textarea)::placeholder,#pfSearchTools input::placeholder{color:var(--quiet)}
+#pfContactAttachments,#pfContactGmailSend{background:var(--card)!important;border-color:var(--rule)!important;color:var(--accent)!important}
+#pfContactAttachments .pf-attach-note{color:var(--quiet)!important}
+#pfContactFiles::file-selector-button{background:var(--petrol);color:var(--snow)}
 </style></head>
 <body class="bg-slate-50 text-slate-900 dark:bg-obsidian-950 dark:text-slate-100 transition-colors duration-300 selection:bg-brand-600 selection:text-white">
 <!-- Inline SVG High-Definition Unsharp Mask Filter for Portfolio Visuals -->
@@ -3989,7 +4056,7 @@ window.PUBLIC_TESTIMONIALS=[];
   }
   function init(){
     // Public visitors can toggle theme, language, navigate, browse projects and read every caption.
-    $('themeToggleBtn')?.addEventListener('click',()=>{document.documentElement.classList.toggle('dark');const icon=$('themeIcon');if(icon)icon.textContent=document.documentElement.classList.contains('dark')?'☀':'☾';});
+    $('themeToggleBtn')?.addEventListener('click',()=>{document.documentElement.classList.toggle('dark');document.querySelector('meta[name=theme-color]').content=document.documentElement.classList.contains('dark')?'#081C24':'#FAF8F5';const icon=$('themeIcon');if(icon)icon.textContent=document.documentElement.classList.contains('dark')?'☀':'☾';});
     $('langToggleBtn')?.addEventListener('click',()=>{const next=isEn()?'ar':'en';document.documentElement.lang=next;document.documentElement.dir=next==='ar'?'rtl':'ltr';syncLabels();renderProjects();if(activeGroup)openProject(activeGroup);});
     document.querySelectorAll('.nav-jump-btn').forEach(btn=>btn.addEventListener('click',()=>$(btn.dataset.nav)?.scrollIntoView({behavior:'smooth'})));
     const openContact=()=>{const m=$('contactModal');m?.classList.remove('hidden');m?.classList.add('flex');};
@@ -4207,7 +4274,7 @@ window.PUBLIC_THEME={"primary":"#83b3ff","secondary":"#ff7ac3","dark":"#080c22",
  const color=(v,fallback)=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:fallback;
  const defaultTheme={primary:'#795cff',secondary:'#ff795b',dark:'#10101b',light:'#f9f5ff',radius:18,motion:true};
  function applyTheme(){const conf={...defaultTheme,...(getTheme()||{})};const safe={primary:color(conf.primary,defaultTheme.primary),secondary:color(conf.secondary,defaultTheme.secondary),dark:color(conf.dark,defaultTheme.dark),light:color(conf.light,defaultTheme.light),radius:Math.min(32,Math.max(4,Number(conf.radius)||18)),motion:conf.motion!==false};
-   const root=document.documentElement;root.style.setProperty('--pf-violet',safe.primary);root.style.setProperty('--pf-coral',safe.secondary);root.style.setProperty('--pf-dark',safe.dark);root.style.setProperty('--pf-light',safe.light);root.style.setProperty('--pf-round',safe.radius+'px');root.classList.toggle('pf-motion-on',safe.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches);root.classList.toggle('pf-motion-off',!safe.motion);const colorMeta=document.querySelector('meta[name="theme-color"]');if(colorMeta)colorMeta.content=root.classList.contains('dark')?safe.dark:safe.light;
+   const root=document.documentElement;root.style.setProperty('--pf-violet',safe.primary);root.style.setProperty('--pf-coral',safe.secondary);root.style.setProperty('--pf-dark',safe.dark);root.style.setProperty('--pf-light',safe.light);root.style.setProperty('--pf-round',safe.radius+'px');root.classList.toggle('pf-motion-on',safe.motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches);root.classList.toggle('pf-motion-off',!safe.motion);const colorMeta=document.querySelector('meta[name="theme-color"]');if(colorMeta)colorMeta.content=root.classList.contains('dark')?'#081C24':'#FAF8F5';
  }
  // Static explanatory copy translated deliberately. Owner-editable headlines and original Arabic captions are not overwritten.
  const translations=[
