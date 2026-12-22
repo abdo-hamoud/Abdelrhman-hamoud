@@ -1,0 +1,117 @@
+html{--canvas:#fbfaff;--sheet:#fff;--strong:#211935;--bodytext:#5b546b;--accent:#633fc2;--line:#e5e1ef;--tint:#f1edfc;scroll-padding-top:84px}
+html.dark{--canvas:#13111d;--sheet:#1e1a2c;--strong:#faf8ff;--bodytext:#ccc6da;--accent:#b59afa;--line:#3d344f;--tint:#2a2340}
+html body{background:var(--canvas)!important;color:var(--strong);padding-bottom:0!important}
+#bootIntro,.hero-glow,#lookAround,#lastWord,#shortcuts,#navStrategy,#openContactModalBtn,#floatChat,#portfolioMobileDock,#scrollMeter,#siteEnd,#navVideos,#videoPortfolioSection,#testimonialsSection,#shareSet,#creativeProjectFilters,#pfSearchStatus,.creative-projects-head,body>header .animate-pulse,#heroSection>:not(#introSimple,#coverSimple),#contactSection>:not(#talkSimple),#experienceSection>:not(#careerSimple),main>#strategySection{display:none!important}
+html body>header{background:var(--sheet)!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;z-index:70}
+body>header>div{max-width:1152px!important}
+body>header nav{align-items:center}
+#jumpAbout{padding:6px 12px}
+#moreSimple{position:relative;font:700 14px Cairo}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+#moreSimple summary{padding:7px 10px;white-space:nowrap}
+#morePanel{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(274px,88vw);max-height:75vh;overflow:auto;display:grid;background:var(--sheet);color:var(--strong);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 14px 42px #27184222}
+#morePanel>*{color:inherit;background:transparent;border:0;width:100%;padding:11px 12px;text-align:start;font:600 14px Cairo;border-radius:10px}
+#morePanel>*:hover{background:var(--tint)}
+#simpleStrategy{margin:auto;background:var(--canvas);color:var(--strong);border-radius:20px;width:min(940px,95vw);max-height:88dvh;padding:20px}
+#simpleStrategy::backdrop{background:#16122299}
+#simpleStrategy>button{position:sticky;top:0;padding:10px 18px;border-radius:14px;background:var(--accent);color:var(--sheet);z-index:5}
+html body main{max-width:1152px!important;margin:auto!important;padding:26px 20px 45px!important}
+html body main>section:is(#heroSection,#creativeProjectsSection,#experienceSection,#contactSection){background:none!important;border:none!important;padding:0!important;box-shadow:none!important;margin:0!important;border-radius:0!important;color:var(--strong)!important;overflow:visible!important}
+main>section:is(#heroSection,#creativeProjectsSection,#experienceSection,#contactSection):before,main>section:is(#heroSection,#creativeProjectsSection,#experienceSection,#contactSection):after{display:none!important}
+#coverSimple{display:grid;grid-template-columns:38% minmax(0,1fr);align-items:center;gap:6%;padding:clamp(24px,4vw,54px);background:linear-gradient(135deg,var(--tint),var(--sheet));border-radius:28px;border:1px solid var(--line)}
+.profileShot{width:100%;aspect-ratio:1/1.08;overflow:hidden;border-radius:20px}
+.profileShot img{width:100%;height:100%;object-fit:cover;object-position:50% 39%}
+.coverText{text-align:center}
+html body #coverSimple h1{font:800 clamp(31px,4vw,54px)/1.5 Alexandria,Cairo,sans-serif!important;color:var(--strong)!important;margin:0!important}
+.coverText p{font:600 clamp(16px,1.6vw,20px)/1.8 Cairo;color:var(--bodytext)}
+#coverSimple #ideaMachine{width:min(350px,92%);margin:24px auto 0}
+#coverSimple #ideaReplay:not([hidden]){font-size:13px;min-height:36px;margin-top:10px}
+#coverButtons,#talkSimple nav,#introSimple nav{display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#coverButtons a,#talkSimple a{font:700 15px Cairo;padding:11px 23px;border:1px solid var(--line);border-radius:13px;background:var(--sheet);color:var(--strong)}
+#coverButtons a:first-child{background:#fa86be;border-color:transparent;color:#26172e}
+#introSimple{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%;padding:54px 8px;border-bottom:1px solid var(--line)}
+html body :is(#introSimple,#careerSimple,#workTitle,#talkSimple) h2{color:var(--strong)!important;font:800 clamp(23px,2.6vw,32px)/1.6 Alexandria,Cairo,sans-serif!important;letter-spacing:normal!important;margin:0!important}
+#introSimple p,#careerSimple p{font:500 16px/2 Cairo;color:var(--bodytext);margin:10px 0 0}
+#introSimple nav{justify-content:start;gap:24px}
+#introSimple nav a{font:700 15px Cairo;color:var(--accent)}
+#introSimple dl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+#introSimple dl div+div{border-inline-start:1px solid var(--line)}
+#introSimple dt{font:800 36px/1.6 Alexandria;color:var(--accent)}
+#introSimple dd{font:600 14px Cairo;color:var(--bodytext)}
+#workTitle{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:48px}
+#workTitle h2{margin-inline-end:auto!important}
+#filterSet{display:flex;gap:10px}
+#filterSet select,#workTitle #copySet{background:var(--sheet);color:var(--strong);border:1px solid var(--line);padding:10px 14px;font:600 14px Cairo;min-width:0;border-radius:12px}
+#workTitle #copySet{color:var(--accent)}
+#searchExtra{margin-block:12px 0!important;font:600 14px Cairo;color:var(--accent)}
+#searchExtra summary{width:fit-content}
+#searchExtra summary:before{content:'+ ';font-size:16px}
+#searchExtra[open] summary:before{content:'− '}
+#searchExtra #pfSearchTools{grid-template-columns:2fr 1fr auto;margin-top:10px}
+#creativeProjectsSection #creativeProjectsGrid{margin-block:20px 0!important;gap:22px!important}
+#creativeProjectsSection #creativeProjectsGrid button{background:var(--sheet)!important;border:1px solid var(--line)!important;box-shadow:none!important;transform:none!important;transition:none!important}
+#creativeProjectsGrid .creative-project-art{height:clamp(235px,26vw,322px)!important}
+#creativeProjectsGrid .creative-project-art img{transform:none!important;transition:none!important;object-fit:contain!important;border-radius:10px!important}
+#creativeProjectsGrid .creative-project-meta{padding:18px 20px!important}
+#creativeProjectsGrid .creative-project-meta h3{font:700 clamp(16px,1.7vw,21px)/1.6 Alexandria,Cairo!important;color:var(--strong)!important;margin:5px 0 0!important}
+#creativeProjectsGrid .creative-project-bottom{display:none}
+#creativeProjectsGrid .creative-project-meta small{color:var(--bodytext)!important;font:600 13px Cairo!important;letter-spacing:0!important}
+#careerSimple{padding:52px 0}
+.simpleRoles{margin:22px 0 26px;border-block:1px solid var(--line)}
+.simpleRoles details+details{border-top:1px solid var(--line)}
+.simpleRoles summary{display:flex;align-items:center;gap:24px;padding:18px 6px;font:600 17px Cairo,sans-serif}
+.simpleRoles time{font:600 14px Cairo;color:var(--accent);min-width:110px}
+.simpleRoles summary:after{content:'+';margin-inline-start:auto;color:var(--accent)}
+.simpleRoles details[open] summary:after{content:'−'}
+#careerSimple details p{margin:0 6px 18px}
+.skillList{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.skillList>span{display:flex;align-items:center;gap:10px;font:600 15px Cairo}
+.skillList i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--accent);background:var(--tint);font:700 20px Arial}
+#talkSimple{background:var(--tint);border-radius:22px;padding:42px 20px;text-align:center}
+#talkSimple a:hover,#coverButtons a:hover{border-color:var(--accent)}
+@media(min-width:960px){.compactLink{display:none}}
+@media(max-width:959px){body>header nav{display:none!important}#introSimple{grid-template-columns:1fr;gap:24px}#coverSimple{gap:4%}.skillList{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+html body main{padding:14px 14px 25px!important}
+#coverSimple{display:flex;flex-direction:column;gap:13px;padding:24px 12px;border-radius:22px}
+.profileShot{width:126px;aspect-ratio:1;border-radius:50%}
+.profileShot img{transform:scale(1.27);transform-origin:50% 45%}
+.coverText{width:100%}
+html body #coverSimple h1{font-size:clamp(23px,6.8vw,30px)!important}
+#coverSimple #ideaMachine{margin:18px auto 0;width:min(92%,295px)}
+#coverButtons{margin-top:12px;gap:8px}
+#coverButtons a,#talkSimple a{padding:10px 14px;font-size:14px}
+#introSimple,#careerSimple{padding:32px 4px}
+#introSimple p,#careerSimple p{font-size:15px}
+#introSimple dt{font-size:28px}
+#workTitle{padding-top:30px}
+#filterSet{order:3;width:100%}
+#filterSet select{flex:1}
+#workTitle #copySet{font-size:12px;padding:8px}
+#searchExtra #pfSearchTools{grid-template-columns:1fr}
+.simpleRoles summary{gap:10px;font-size:14px}
+.simpleRoles time{font-size:12px;min-width:85px}
+.skillList{gap:12px 6px}.skillList>span{font-size:13px;gap:6px}
+#talkSimple nav{gap:6px}#talkSimple{padding:28px 6px}#talkSimple a{padding:8px 10px;font-size:13px}
+body>header>div{gap:4px!important;padding-inline:10px!important}
+#moreSimple summary{padding:5px;font-size:13px}
+#navBrandRole{display:none}
+#langToggleBtn,#themeToggleBtn{font-size:13px;padding:7px!important}
+#headerAvatarImg{object-fit:cover!important}
+}
+@media(max-width:410px){body>header>div>div:first-child>div:first-child{display:none}#navBrandName{font-size:12px}}
+html body #creativeProjectsSection #creativeProjectsGrid .creative-project-art{display:flex;align-items:center;justify-content:center;height:auto!important;aspect-ratio:4/5;padding:0!important;background:var(--tint)!important}
+html body #creativeProjectsSection #creativeProjectsGrid .creative-project-art img{width:100%!important;height:100%!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#creativeProjectsGrid .creative-project-art:after{display:none}
+#creativeProjectsGrid button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+#creativeProjectsGrid button:hover .creative-project-meta h3{color:var(--accent)!important}
+#creativeProjectsGrid .creative-project-meta{flex:1}
+#creativeProjectsGrid .creative-project-card{display:flex;flex-direction:column;align-items:stretch}
+@media(min-width:960px){html body #creativeProjectsSection #creativeProjectsGrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:620px) and (max-width:959px){html body #creativeProjectsSection #creativeProjectsGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#simpleStrategy .pf-reveal{opacity:1!important;transform:none!important}
+#coverSimple p,#coverButtons a,#introSimple :is(p,dd,a,dt),#talkSimple a,#careerSimple :is(summary,time,p),#filterSet select,#moreSimple,#morePanel>*{font-family:Cairo,Poppins,Arial,sans-serif}
+html[lang="en"] #coverSimple h1{font-size:clamp(23px,3.5vw,44px)!important}
+@media(max-width:450px){html[lang="en"] #navBrandName{max-width:34vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#morePanel{max-width:84vw}}
+@media(max-width:370px){#workTitle h2{font-size:20px!important}#coverButtons a{padding-inline:9px;font-size:13px}}

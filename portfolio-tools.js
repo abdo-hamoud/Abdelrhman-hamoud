@@ -9,17 +9,9 @@ async function copy(btn,url){
  try{await navigator.clipboard.writeText(url);btn.textContent=t('تم النسخ ✓','Copied ✓');setTimeout(()=>btn.textContent=before,1300)}
  catch{prompt(t('انسخ الرابط','Copy this link'),url)}
 }
-let sound=false,audio;
-try{sound=localStorage.getItem('hamoudSound')==='yes'}catch{}
-function chime(high=false){
- if(!sound||!window.AudioContext)return;
- try{audio??=new AudioContext();audio.resume().catch(()=>{});let osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
- osc.frequency.value=high?660:490;osc.frequency.exponentialRampToValueAtTime(high?880:550,now+.085);
- gain.gain.value=.0001;gain.gain.exponentialRampToValueAtTime(.035,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+.13);osc.connect(gain);gain.connect(audio.destination);osc.start();osc.stop(now+.14)}catch{}
-}
-function soundLabel(){const b=$('soundSwitch');b.setAttribute('aria-pressed',String(sound));b.textContent=sound?t('الصوت مفعّل','Sound on'):t('الصوت مغلق','Sound off')}
+
 function labels(){
- soundLabel();$('quickLink').href=addr({quick:1});
+ $('quickLink').href=addr({quick:1});
  $('copySet').textContent=t('نسخ رابط الاختيارات ↗','Copy selection link ↗');
  $('copyDesign').textContent=t('نسخ رابط التصميم','Copy design link');
  $('budget').placeholder=t('مثال ٥٠٠٠ جنيه','e.g. EGP 5,000');$('duration').placeholder=t('مثال أسبوعين','e.g. two weeks');
@@ -42,7 +34,7 @@ function quickPage(){
  const works=['cvo_1','aura_3','cms_1794920858217','mind_4','cue_4','hp_5'].map(id=>posts.find(p=>p.id===id)).filter(Boolean);
  const slides=works.map(p=>({img:p.img,title:(en()?p.titleEn:p.title)||p.title,copy:p.copy,dir:'auto',id:p.id}));
  works.forEach((p,i)=>{
- const b=document.createElement('button'),im=new Image();im.src=p.img;im.alt=p.title||'';b.append(im,document.createTextNode(p.client.split(' - ')[0]));b.onclick=()=>{window.quickSlides(slides,i,b);chime();eventLog('project',p.client)};$('qWork').append(b)
+ const b=document.createElement('button'),im=new Image();im.src=p.img;im.alt=p.title||'';b.append(im,document.createTextNode(p.client.split(' - ')[0]));b.onclick=()=>{window.quickSlides(slides,i,b);eventLog('project',p.client)};$('qWork').append(b)
  });
  $('fullSite').href=addr();$('qLang').href=en()?'/?quick=1':'/?quick=1&lang=en';
  on('shareQuick','click',e=>copy(e.currentTarget,addr({quick:1})))
@@ -68,7 +60,7 @@ function zoomInit(){
  stage.onpointercancel=e=>{points.delete(e.pointerId);start=null};
  window.addEventListener('slideReady',e=>{scale(1);let id=e.detail.id;$('copyDesign').onclick=()=>copy($('copyDesign'),addr({design:id}));$('copyDesign').hidden=!id;
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)image.animate([{opacity:.25},{opacity:1}],{duration:220});
- chime(true)});
+ });
 }
 function openDesign(){
  const p=posts.find(p=>p.id===params.get('design'));if(!p)return;
@@ -81,13 +73,13 @@ function eventLog(kind,project=''){window.dispatchEvent(new CustomEvent('portfol
 function start(){
  if(params.get('lang')==='en'&&!en())$('langToggleBtn').click();
  labels();new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- on('soundSwitch','click',()=>{sound=!sound;try{localStorage.setItem('hamoudSound',sound?'yes':'no')}catch{}soundLabel();chime()});
+
  on('copySet','click',()=>copy($('copySet'),addr({work:'1',...selection()})));
  const update=()=>{$('copySet').disabled=!document.querySelector('.creative-project-card');let n=$('creativeProjectsGrid').childElementCount;$('pfSearchStatus').textContent=t('عدد المشاريع المطابقة | '+n,n+' matching projects')};
  new MutationObserver(update).observe($('creativeProjectsGrid'),{childList:true});update();
  zoomInit();
  document.addEventListener('click',e=>{const item=e.target.closest('a,button');if(!item)return;
- if(item.matches('.creative-project-card')){chime();eventLog('project',decodeURIComponent(item.dataset.layoutProject))}
+ if(item.matches('.creative-project-card')){eventLog('project',decodeURIComponent(item.dataset.layoutProject))}
  if(item.matches('a[href^="https://wa.me/"],#contactWhatsAppSendBtn'))eventLog('whatsapp');
  if(item.matches('a[download][href*=".pdf"]'))eventLog('cv');
  },true);
