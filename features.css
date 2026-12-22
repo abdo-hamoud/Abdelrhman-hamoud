@@ -1,0 +1,75 @@
+#bootIntro{position:fixed;inset:0;z-index:20000;background:var(--pf-light);color:#211b33;display:grid;place-content:center;text-align:center;gap:16px;pointer-events:none;animation:bootAway .2s 2.3s forwards}
+.dark #bootIntro{background:var(--pf-dark);color:white}
+#bootIntro strong{font:800 clamp(26px,5vw,56px) Alexandria;animation:arrive .42s ease both}
+#bootIntro progress{width:100%;height:5px;accent-color:#7654dd}
+#bootIntro.done{animation:bootAway .22s forwards}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+@keyframes bootAway{to{opacity:0;visibility:hidden}}
+#shortcuts,.kitRow,#zoomTools,.quickHead,.quickActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#shortcuts{justify-content:space-between;padding:12px clamp(16px,4vw,60px);background:var(--paper);color:var(--ink);border-top:1px solid var(--rule)}
+#shortcuts a,.kitButton,.quickActions a,.quickHead>a{border:1px solid var(--rule);border-radius:12px;padding:10px 15px;font:600 13px/1.55 Poppins,Cairo,sans-serif;background:var(--paper);color:var(--ink);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+#shortcuts a,.kitButton.mainAction,.quickActions a:first-child{background:#6042bd;color:#fff;border-color:transparent}
+#soundSwitch[aria-pressed=true]{border-color:#9576fa;background:#947aff24}
+.kitButton:hover,.quickActions a:hover,#shortcuts a:hover{box-shadow:0 4px 18px #785aef32}
+#shareSet{justify-content:space-between;margin-block:16px}
+#shareSet p{color:var(--cp-muted);font-size:13px}
+#shareSet button:disabled{opacity:.55;cursor:not-allowed}
+#zoomTools{justify-content:center;gap:6px;direction:ltr}
+#zoomTools button{min-width:36px;min-height:37px;color:#fff;background:#ffffff16;border-radius:9px;border:1px solid #fff3;font-size:14px;padding:5px 9px}
+#zoomTools button:hover{background:#7556d8}
+#zoomStage{height:100%;width:100%;min-height:0;overflow:hidden;display:grid;place-items:center;touch-action:none;cursor:zoom-in;user-select:none}
+#zoomStage img{pointer-events:none;transform-origin:center;max-height:100%;height:100%;min-height:0;object-fit:contain}
+#zoomStage.zoomed{cursor:grab}
+.pf-gallery-content{overflow:hidden}
+.pf-gallery-visual{min-height:0;grid-template-rows:minmax(0,1fr)}
+#pfFullscreenGallery{height:100dvh}
+#contactModal>div{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+#briefFields{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:13px;font-weight:600}
+#briefFields label{min-width:0}
+#briefFields input{display:block;width:100%;padding:10px;border:1px solid var(--rule);border-radius:10px;margin-top:6px;background:#9182bd0d;color:inherit;font-weight:500}
+#briefFields input::placeholder{color:inherit;opacity:.68}
+#quickPage{max-width:1100px;margin:auto;padding:28px clamp(18px,4vw,50px) 70px;color:var(--ink)}
+html.quick body>:is(header,main,footer,#portfolioMobileDock,#floatChat){display:none!important}
+.quickHead{justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:20px}
+.quickHead>span{font:700 12px Poppins;letter-spacing:.15em}
+#quickPage h1{font-size:clamp(28px,5vw,54px);margin:24px 0 0}
+#quickPage h2{font-size:22px;margin:25px 0 14px}
+.quickActions{margin-top:20px}
+#quickPage .qGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#quickPage article{padding:20px;background:var(--paper);border-radius:18px;border:1px solid var(--rule)}
+#quickPage article small{display:block;color:inherit;opacity:.8;direction:ltr;font:500 12px Poppins}
+#quickPage article h3{font-size:17px;margin:8px 0}
+#quickPage article p{font-size:14px;line-height:1.8}
+#qWork{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#qWork button{display:grid;gap:8px;text-align:start;align-content:start;font-size:12px;font-weight:700}
+#qWork img{display:block;aspect-ratio:4/5;border-radius:13px;background:#17152b;object-fit:contain;width:100%;transition:.2s}
+#qWork button:hover img{transform:translateY(-4px)}
+#qContact{margin-top:25px;border-top:1px solid var(--rule);padding-top:15px;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:820px){
+ #qWork{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pf-gallery-bar strong{display:none}
+ #pfFullscreenGallery .pf-gallery-content{grid-template-columns:1fr;grid-template-rows:minmax(0,1.5fr) minmax(0,1fr)}
+ .pf-gallery-bar{flex-wrap:wrap;gap:6px;justify-content:center}
+ .pf-gallery-bar #pfGalleryClose{font-size:12px;padding:7px}
+ #zoomTools button{padding:5px 8px;min-width:32px}
+ .pf-gallery-visual{padding:6px;gap:4px}
+ .pf-gallery-actions button{padding:9px}
+}
+@media(max-width:590px){
+ #quickPage .qGrid{grid-template-columns:1fr}
+ #shortcuts a,#shortcuts button{font-size:12px;padding:9px}
+ #shareSet .kitButton{width:100%;justify-content:center}
+ #zoomTools{order:3;width:100%}
+ #pfGalleryCounter{margin-inline-end:auto}
+ .pf-gallery-bar{padding:6px 12px}
+}
+@media(prefers-reduced-motion:reduce),print{#bootIntro{display:none!important}}
+#pfGalleryCounter{direction:ltr}
+#pfGalleryClose{white-space:nowrap}
+#quickPage[hidden],#copyDesign[hidden]{display:none!important}
+#quickPage h1,#quickPage h2{color:var(--ink)}
+#quickPage a,#quickPage button,#quickPage h2{scroll-margin-top:80px}
+#qContact a{text-decoration:underline;text-underline-offset:4px}
+#creativeProjectsSection{scroll-margin-top:85px}
+#qWork img:hover{box-shadow:0 6px 18px #09041420}
+@media(max-width:400px){#shortcuts{gap:6px;padding-inline:10px}#shortcuts a,#shortcuts button{padding:8px;font-size:11px}#briefFields{grid-template-columns:1fr}}
