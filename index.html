@@ -3252,6 +3252,12 @@ html:not(.dark) body{background-color:var(--pf-light)}
 .pf-title-localized{display:grid;gap:12px;margin:14px 0}.pf-title-row{padding:14px;border:1px solid #977dad66;border-radius:13px}.pf-title-row>strong{font-size:13px;display:block;margin-bottom:12px}
 .pf-analytics-bars{display:flex;flex-direction:column;gap:12px;padding:9px}.pf-analytics-row{display:grid;grid-template-columns:minmax(75px,120px) 1fr 38px;align-items:center;gap:10px;font-size:12px}.pf-analytics-row>span:first-child{font-weight:800;overflow:hidden;text-overflow:ellipsis}.pf-analytics-track{height:9px;border-radius:99px;background:#9993;overflow:hidden}.pf-analytics-fill{height:100%;background:linear-gradient(90deg,var(--pf-violet),var(--pf-coral));border-radius:99px}
 
+#videoPortfolioSection{scroll-margin-top:95px}
+#filmContact{padding:12px 20px;background:var(--pf-video-ink);color:var(--pf-light);border-radius:12px;font-weight:700}
+html.dark #filmContact{color:var(--pf-dark)}
+#videoPortfolioSection .pf-video-head{margin-bottom:0;align-items:center}
+#pfVideoGrid:not(:empty){margin-top:24px}
+#pfVideoEmbed.vertical-film{aspect-ratio:9/16;width:min(100%,39vh);margin:auto}
 #navVideos[hidden],.pf-video-section[hidden]{display:none!important}
 
 </style>
@@ -3371,7 +3377,7 @@ html body #heroNameTitle {font-size:clamp(24px,3vw,40px)!important;font-weight:8
 <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-xs lg:text-sm font-semibold">
 <button class="nav-jump-btn px-3 py-1.5 rounded-lg hover:bg-brand-500/10 hover:text-brand-500 transition-colors" data-nav="heroSection" id="navOverview" type="button">الرئيسية</button>
 <button class="nav-jump-btn px-3 py-1.5 rounded-lg hover:bg-brand-500/10 hover:text-brand-500 transition-colors" data-nav="experienceSection" id="navExp" type="button">الخبرات والمهارات</button>
-<button id="navVideos" hidden="" class="nav-jump-btn px-3 py-1.5 rounded-lg hover:bg-brand-500/10 hover:text-brand-500 transition-colors" data-nav="videoPortfolioSection" type="button">الفيديوهات / Videos</button>
+<button id="navVideos" class="nav-jump-btn px-3 py-1.5 rounded-lg hover:bg-brand-500/10 hover:text-brand-500 transition-colors" data-nav="videoPortfolioSection" type="button">من تصويري</button>
 <button class="nav-jump-btn px-3 py-1.5 rounded-lg bg-brand-600/15 text-brand-500 dark:text-brand-300 font-bold transition-colors" data-nav="creativeProjectsSection" id="navShowcase" type="button">معرض الأعمال (70)</button>
 <button class="nav-jump-btn px-3 py-1.5 rounded-lg hover:bg-brand-500/10 hover:text-brand-500 transition-colors" data-nav="strategySection" id="navStrategy" type="button">صفحات الهبوط والاستراتيجية</button>
 <button class="nav-jump-btn px-3 py-1.5 rounded-lg hover:bg-brand-500/10 hover:text-brand-500 transition-colors" data-nav="contactSection" id="navContact" type="button">تواصل</button>
@@ -3523,12 +3529,12 @@ html body #heroNameTitle {font-size:clamp(24px,3vw,40px)!important;font-weight:8
 <article class="ces-skill" tabindex="0"><span class="ces-skill-number" data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(6)&gt;span:nth-of-type(1)">06</span><span aria-hidden="true" class="ces-skill-icon" data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(6)&gt;span:nth-of-type(2)">◎</span><h4 data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(6)&gt;h4:nth-of-type(1)">🎯 Campaign Planning &amp; Execution</h4><p data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(6)&gt;p:nth-of-type(1)">تخطيط وتنفيذ الحملات التسويقية المتكاملة (ترويجي، تعليمي، بيعي، توعوي).</p></article>
 <article class="ces-skill" tabindex="0"><span class="ces-skill-number" data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(7)&gt;span:nth-of-type(1)">07</span><span aria-hidden="true" class="ces-skill-icon" data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(7)&gt;span:nth-of-type(2)">✦</span><h4 data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(7)&gt;h4:nth-of-type(1)">📖 Storytelling &amp; Infographics</h4><p data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(7)&gt;p:nth-of-type(1)">السرد القصصي الإبداعي وتحويل البيانات المعقدة إلى محتوى إنفوجرافيك واضح.</p></article>
 <article class="ces-skill" tabindex="0"><span class="ces-skill-number" data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(8)&gt;span:nth-of-type(1)">08</span><span aria-hidden="true" class="ces-skill-icon" data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(8)&gt;span:nth-of-type(2)">◉</span><h4 data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(8)&gt;h4:nth-of-type(1)">📱 Multi-Platform Ideation &amp; Reporting</h4><p data-pf-live-key="experienceSection::div:nth-of-type(4)&gt;article:nth-of-type(8)&gt;p:nth-of-type(1)">ابتكار محتوى مخصص لـ Facebook, Instagram, TikTok, YouTube, LinkedIn وتحليل التقارير.</p></article></div>
-</section><section id="videoPortfolioSection" class="pf-video-section" aria-labelledby="pfVideoHeading" hidden="">
+</section><section id="videoPortfolioSection" class="pf-video-section" aria-labelledby="pfVideoHeading">
   <div class="pf-video-head pf-reveal pf-reveal-visible"><div>
-    <span class="pf-video-kicker" data-pf-live-key="videoPortfolioSection::div:nth-of-type(1)&gt;div:nth-of-type(1)&gt;span:nth-of-type(1)">REELS / VIDEO PORTFOLIO</span>
-    <h2 id="pfVideoHeading" style="font-size: 48px;" data-studio-resize-managed="1" data-pf-live-key="videoPortfolioSection::div:nth-of-type(1)&gt;div:nth-of-type(1)&gt;h2:nth-of-type(1)">نماذج من الريلز والفيديوهات اللي اشتغلت عليها شوف الفكرة والتنفيذ.</h2>
+    <span class="pf-video-kicker" data-pf-live-key="videoPortfolioSection::div:nth-of-type(1)&gt;div:nth-of-type(1)&gt;span:nth-of-type(1)">VIDEOGRAPHY</span>
+    <h2 id="pfVideoHeading" style="font-size: 48px;" data-studio-resize-managed="1" data-pf-live-key="videoPortfolioSection::div:nth-of-type(1)&gt;div:nth-of-type(1)&gt;h2:nth-of-type(1)">من تصويري</h2>
     <p id="pfVideoIntro" data-pf-live-key="videoPortfolioSection::div:nth-of-type(1)&gt;div:nth-of-type(1)&gt;p:nth-of-type(1)"></p>
-  </div></div>
+  </div><button type="button" class="nav-jump-btn" data-nav="contactSection" id="filmContact">نتكلم عن التصوير ↗</button></div>
   <div class="pf-video-grid" id="pfVideoGrid"></div>
 </section><section aria-labelledby="creativeProjectsHeading" class="creative-projects space-y-7" id="creativeProjectsSection">
 <div class="creative-projects-head pf-reveal">
@@ -4127,6 +4133,7 @@ window.PUBLIC_THEME={"primary":"#83b3ff","secondary":"#ff7ac3","dark":"#080c22",
    }
    if(['youtu.be','www.youtu.be'].includes(h)){id=u.pathname.split('/')[1]||'';if(/^[\w-]{11}$/.test(id))return {kind:'iframe',src:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0'};}
    if(['vimeo.com','www.vimeo.com','player.vimeo.com'].includes(h)){id=u.pathname.split('/').filter(Boolean).find(x=>/^\d+$/.test(x))||'';if(id)return {kind:'iframe',src:'https://player.vimeo.com/video/'+id};}
+   if(h==='drive.google.com'&&/^[\w-]+$/.test(u.searchParams.get('id')||''))return {kind:'iframe',src:'https://drive.google.com/file/d/'+u.searchParams.get('id')+'/preview'};
    if(h==='drive.google.com'){const mat=u.pathname.match(/^\/file\/d\/([\w-]+)/);if(mat)return {kind:'iframe',src:'https://drive.google.com/file/d/'+mat[1]+'/preview'};}
    if(/\.(mp4|webm)$/i.test(u.pathname))return {kind:'video',src:u.href};
   }catch(e){}return null;
@@ -4137,14 +4144,32 @@ window.PUBLIC_THEME={"primary":"#83b3ff","secondary":"#ff7ac3","dark":"#080c22",
  function openVideo(video){const link=parseVideoUrl(video.url);if(!link)return;const modal=$('pfVideoModal'),slot=$('pfVideoEmbed');if(!modal||!slot)return;oldFocus=document.activeElement;slot.replaceChildren();let player;
    if(link.kind==='iframe'){player=document.createElement('iframe');player.src=link.src;player.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';player.allowFullscreen=true;player.title=video.titleEn||video.titleAr||'Portfolio video';player.referrerPolicy='strict-origin-when-cross-origin';}
    else{player=document.createElement('video');player.src=link.src;player.controls=true;player.playsInline=true;player.preload='metadata';}
-   slot.append(player);$('pfVideoTitle').textContent=isEn()?(video.titleEn||video.titleAr):(video.titleAr||video.titleEn);$('pfVideoDescription').textContent=isEn()?(video.descriptionEn||video.descriptionAr||''):(video.descriptionAr||video.descriptionEn||'');modal.hidden=false;document.body.classList.add('creative-modal-open');$('pfVideoClose')?.focus();
+   slot.classList.toggle('vertical-film',!!video.portrait);slot.append(player);$('pfVideoTitle').textContent=isEn()?(video.titleEn||video.titleAr):(video.titleAr||video.titleEn);$('pfVideoDescription').textContent=isEn()?(video.descriptionEn||video.descriptionAr||''):(video.descriptionAr||video.descriptionEn||'');modal.hidden=false;document.body.classList.add('creative-modal-open');$('pfVideoClose')?.focus();
  }
- function renderVideos(){const grid=$('pfVideoGrid'),section=$('videoPortfolioSection'),nav=$('navVideos');if(!grid||!section)return;const all=getVideos();const items=all.filter(x=>x.published&&parseVideoUrl(x.url));const show=items.length>0 || admin();section.hidden=!show;if(nav)nav.hidden=!items.length;grid.replaceChildren();
+ let filmed=[];
+ function readReels(text){
+   const entries=new Map();
+   for(const line of text.split(/\r?\n/)){
+     if(!line.trim()||line.trim().startsWith('#'))continue;
+     const [url,titleAr,descriptionAr,thumbnail,titleEn,descriptionEn,format]=line.split('|').map(x=>x.trim());
+     const link=parseVideoUrl(url);if(!link||entries.has(link.src))continue;
+     const yt=link.src.match(/youtube-nocookie\.com\/embed\/([\w-]{11})/);
+     entries.set(link.src,{url,titleAr:titleAr||titleEn||'من تصويري',titleEn:titleEn||titleAr||'Filmed by me',descriptionAr,descriptionEn,thumbnail:thumbnail||(yt?'https://i.ytimg.com/vi/'+yt[1]+'/hqdefault.jpg':''),portrait:format==='9:16'||url.includes('/shorts/'),published:true,filmed:true});
+   }
+   return [...entries.values()];
+ }
+ async function loadReels(){
+   try{const res=await fetch('/filmed.txt',{cache:'no-cache'});if(!res.ok)return;filmed=readReels(await res.text());renderVideos()}catch{}
+ }
+ function renderVideos(){const grid=$('pfVideoGrid'),section=$('videoPortfolioSection'),nav=$('navVideos');if(!grid||!section)return;const all=[...filmed,...getVideos()];const items=all.filter(x=>x.published&&parseVideoUrl(x.url));section.hidden=false;if(nav){nav.hidden=false;nav.textContent=t('من تصويري','Filmed by me')}
+ $('pfVideoHeading').textContent=t('من تصويري','Filmed by me');
+ $('pfVideoIntro').textContent=items.length?t('اختار فيديو وشوفه هنا.','Select a video to watch it here.'):t('بتحضّر لتصوير ريل أو إعلان؟ احكيلي عن فكرتك.','Planning a reel or an ad? Tell me about your idea.');
+ $('filmContact').textContent=t('نتكلم عن التصوير ↗','Discuss a shoot ↗');grid.replaceChildren();
    if(!items.length&&admin()){const e=document.createElement('p');e.className='pf-video-empty';e.textContent='لسه مفيش فيديوهات منشورة. افتح CMS ← فيديوهاتي وضيف أول Reel أو إعلان.';grid.append(e)}
    items.forEach(v=>{const btn=document.createElement('button');btn.type='button';btn.className='pf-video-card';btn.setAttribute('aria-label',t('شغّل فيديو: ','Play video: ')+(isEn()?(v.titleEn||v.titleAr):(v.titleAr||v.titleEn)));
       const art=document.createElement('span');art.className='pf-video-art';if(v.thumbnail&&(/^data:image\/(?:jpeg|png|webp);base64,/i.test(v.thumbnail)||/^https:\/\//i.test(v.thumbnail))){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.src=v.thumbnail;art.append(im)}
       const play=document.createElement('span');play.className='pf-video-play';play.textContent='▶';art.append(play);
-      const info=document.createElement('span');info.className='pf-video-meta';const small=document.createElement('small');small.textContent=v.category||'VIDEO';const name=document.createElement('strong');name.textContent=isEn()?(v.titleEn||v.titleAr):(v.titleAr||v.titleEn);const summary=document.createElement('p');summary.textContent=(isEn()?(v.descriptionEn||v.descriptionAr||''):(v.descriptionAr||v.descriptionEn||'')).slice(0,170);info.append(small,name,summary);btn.append(art,info);btn.addEventListener('click',()=>openVideo(v));grid.append(btn);
+      const info=document.createElement('span');info.className='pf-video-meta';const small=document.createElement('small');small.textContent=v.filmed?t('تصوير عبدالرحمن حمود','Filmed by Abdelrhman Hamoud'):v.category||'VIDEO';const name=document.createElement('strong');name.textContent=isEn()?(v.titleEn||v.titleAr):(v.titleAr||v.titleEn);const summary=document.createElement('p');summary.textContent=(isEn()?(v.descriptionEn||v.descriptionAr||''):(v.descriptionAr||v.descriptionEn||'')).slice(0,170);info.append(small,name,summary);btn.append(art,info);btn.addEventListener('click',()=>openVideo(v));grid.append(btn);
    });
  }
  const color=(v,fallback)=>/^#[0-9a-fA-F]{6}$/.test(v||'')?v:fallback;
@@ -4214,7 +4239,7 @@ window.PUBLIC_THEME={"primary":"#83b3ff","secondary":"#ff7ac3","dark":"#080c22",
 }
 
  function animate(){if(!('IntersectionObserver'in window))return;const targets=document.querySelectorAll('#experienceSection h2,#strategySection h2,#creativeProjectsSection .creative-projects-head,#copywritingShowcaseSection h2,#videoPortfolioSection .pf-video-head');const io=new IntersectionObserver((entries)=>{entries.forEach(({target,isIntersecting})=>{if(isIntersecting){target.classList.add('pf-reveal-visible');io.unobserve(target)}})},{rootMargin:'0px 0px -25px 0px',threshold:.06});targets.forEach(el=>{el.classList.add('pf-reveal');io.observe(el)});}
- function init(){applyTheme();initSearch();renderVideos();syncEnglish();setupDeepLinks();animate();renderOfflineAnalytics();const modal=$('pfVideoModal');$('pfVideoClose')?.addEventListener('click',closeVideo);modal?.addEventListener('click',e=>{if(e.target===modal)closeVideo()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal?.hidden)closeVideo()});let oldLang=document.documentElement.lang;new MutationObserver(()=>{if(document.documentElement.lang!==oldLang){oldLang=document.documentElement.lang;syncEnglish()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.addEventListener('portfolio:updated',()=>{applyTheme();renderVideos()});window.PFNext={renderVideos,applyTheme,parseVideoUrl,syncEnglish};}
+ function init(){applyTheme();initSearch();loadReels();renderVideos();syncEnglish();setupDeepLinks();animate();renderOfflineAnalytics();const modal=$('pfVideoModal');$('pfVideoClose')?.addEventListener('click',closeVideo);modal?.addEventListener('click',e=>{if(e.target===modal)closeVideo()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal?.hidden)closeVideo()});let oldLang=document.documentElement.lang;new MutationObserver(()=>{if(document.documentElement.lang!==oldLang){oldLang=document.documentElement.lang;syncEnglish()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});document.addEventListener('portfolio:updated',()=>{applyTheme();renderVideos()});window.PFNext={renderVideos,applyTheme,parseVideoUrl,syncEnglish};}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 
