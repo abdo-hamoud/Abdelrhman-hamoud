@@ -1,0 +1,37 @@
+#lookAround{position:absolute;top:clamp(13px,3vw,36px);right:clamp(16px,4vw,52px);z-index:3;display:flex;align-items:center;gap:3px;border:0;background:none;min-height:44px;padding:0 4px;cursor:pointer;direction:ltr;transform-origin:center}
+#lookAround i{display:grid;place-items:center;width:23px;height:30px;border-radius:55%;background:white;border:2px solid #2f2055;box-shadow:0 3px 0 #7451bc55;transform:rotate(5deg)}
+#lookAround i:first-child{transform:rotate(-5deg)}
+#lookAround i:after{content:"";width:10px;height:14px;background:radial-gradient(circle at 62% 25%,white 0 1.4px,transparent 1.6px),#251735;border-radius:50%;transform:translate(var(--dx,0px),var(--dy,2px))}
+#lookAround.wink i:last-child{transform:scaleY(.12)}
+#heroSection .creative-eyebrow{padding-right:64px}
+#themeIcon{display:inline-block}
+#themeToggleBtn{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+body>.hero-glow:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 420px 350px at var(--gx,65%) var(--gy,25%),#9667fe27,transparent 90%)}
+#heroSection .creative-banner:before{content:'';position:absolute;pointer-events:none;inset:-20%;background:radial-gradient(ellipse at 35% 30%,#aa7efa24,transparent 48%),radial-gradient(ellipse at 85% 60%,#ff7dba1f,transparent 50%);animation:driftHue 10s ease-in-out infinite alternate}
+@keyframes driftHue{to{transform:translate(13%,10%)}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+}
+.careerYears{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:24px}
+.careerYears button{font:700 13px/1.6 Cairo,sans-serif;color:inherit;border:1px solid #9984ca66;border-radius:24px;background:transparent;padding:10px 15px;cursor:pointer}
+.careerYears button[aria-pressed=true]{background:#6744c6;color:white;border-color:transparent}
+#experienceSection .ces-role[hidden]{display:none!important}
+.careerYears+.ces-main-grid{margin-top:18px}
+.creative-project-card{position:relative}
+.flipBack{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:linear-gradient(140deg,#351c76,#7452cf 70%,#e572ac);color:white;text-align:center;font:800 22px/1.5 Alexandria,sans-serif;transform:scaleX(-1);animation:swapFace .43s step-end both}
+.flipBack:before{content:'';position:absolute;inset:12px;border-radius:14px;border:1px solid #fff8}
+@keyframes swapFace{0%{visibility:hidden}45%,100%{visibility:visible}}
+#lastWord{text-align:center;font:800 clamp(18px,3vw,35px)/1.75 Alexandria,Cairo,sans-serif;color:#6244b8;padding:38px 20px;background:linear-gradient(90deg,transparent,#936de91e,transparent)}
+.dark #lastWord{color:#d8c9ff}
+.quick #lastWord{display:none}
+.reactRow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 14px}
+.reactRow button,.reactRow .kitButton{color:white;background:#ffffff0c;border:1px solid #ffffff36;padding:6px 11px;border-radius:14px;font:700 14px/1.6 Cairo,sans-serif;min-height:42px;cursor:pointer}
+.reactRow button[aria-pressed=true]{border-color:#ff8fc6;background:#ff8fc635}
+.reactRow button:disabled{opacity:.65}
+.reactRow small:empty{display:none}
+.reactRow .discuss,.viewTools .discuss{color:white;background:#6544c2;font-size:12px;text-decoration:none}
+@media(max-width:560px){.careerYears button{font-size:12px;padding:8px 10px;flex-grow:1}.reactRow{gap:5px}.reactRow button,.reactRow .kitButton{padding:6px 9px}.reactRow .kitButton{flex:auto;justify-content:center}}
+@media print{#lastWord,#lookAround,.careerYears{display:none}}
+@media(prefers-reduced-motion:no-preference){
+#heroSection .creative-banner-inner{background-image:radial-gradient(circle 210px at var(--hx,80%) var(--hy,30%),#c993ff25,transparent)}
+}
