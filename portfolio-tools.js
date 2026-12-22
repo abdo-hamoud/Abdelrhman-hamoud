@@ -5,7 +5,7 @@ const on=(id,type,fn)=>$(id)?.addEventListener(type,fn);
 const addr=(data={})=>{let u=new URL('/',location.origin);for(const [k,v] of Object.entries(data))if(v&&v!=='all')u.searchParams.set(k,v);if(en())u.searchParams.set('lang','en');return u.href};
 const posts=(window.PUBLIC_POSTS||[]).filter(p=>!window.PUBLIC_BRANDS?.some(b=>b.client===p.client&&b.hidden));
 async function copy(btn,url){
- const before=btn.textContent;
+ url=window.shareURL(url);const before=btn.textContent;
  try{await navigator.clipboard.writeText(url);btn.textContent=t('تم النسخ ✓','Copied ✓');setTimeout(()=>btn.textContent=before,1300)}
  catch{prompt(t('انسخ الرابط','Copy this link'),url)}
 }
@@ -89,7 +89,7 @@ function start(){
  document.addEventListener('click',e=>{const item=e.target.closest('a,button');if(!item)return;
  if(item.matches('.creative-project-card')){chime();eventLog('project',decodeURIComponent(item.dataset.layoutProject))}
  if(item.matches('a[href^="https://wa.me/"],#contactWhatsAppSendBtn'))eventLog('whatsapp');
- if(item.matches('a[download]'))eventLog('cv');
+ if(item.matches('a[download][href*=".pdf"]'))eventLog('cv');
  },true);
  if(quick)quickPage();else if(params.has('design'))openDesign();else applySelection();
 }
@@ -111,7 +111,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  let from=document.hidden?null:performance.now();
  function flush(){if(from===null)return;const ms=performance.now()-from;let sec=Math.min(120,Math.floor(ms/1000));if(sec)send('time','',sec);from=document.hidden?null:performance.now()-(ms%1000)}
  window.addEventListener('portfolioMetric',e=>send(e.detail.kind,e.detail.project));
- send('visit');
+ if(!window.pfLogged){window.pfLogged=true;send('visit');const code=new URL(location.href).searchParams.get('ref');if(/^[a-f0-9]{12}$/.test(code))send('link',code)}
  const id=setInterval(flush,45e3);
  document.addEventListener('visibilitychange',()=>{if(document.hidden){flush();from=null}else from=performance.now()});
  addEventListener('pagehide',()=>{flush();from=null});

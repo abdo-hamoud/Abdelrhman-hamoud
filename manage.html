@@ -1,0 +1,24 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>حمود | إدارة المشاريع</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f4fa;color:#211936;margin:0;font:16px/1.8 Arial,sans-serif}main{max-width:900px;margin:auto;padding:22px}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:12px;justify-content:space-between}a{color:#623ab3}section,form{background:white;border:1px solid #e1dcf0;border-radius:20px;padding:22px;margin:16px 0}label{display:block;margin:10px 0}button,input,textarea,select{font:inherit;border:1px solid #d3cbe7;border-radius:10px;padding:8px 14px;color:inherit;background:white}input,textarea,select{display:block;width:100%}button{cursor:pointer;font-weight:bold}button:disabled{opacity:.6}.primary{background:#633bbb;color:white}.danger{color:#a42f42}#login{max-width:450px;margin:7vh auto}#status{position:sticky;top:0;background:#fff0e7;border-radius:10px;padding:10px;z-index:2}#status:empty{display:none}img{max-width:125px;max-height:145px;object-fit:contain}#list{display:flex;gap:6px;overflow:auto;padding:8px}#list button{min-width:84px;padding:4px}#list img{width:76px;height:84px}#list .selected{border:2px solid #623ab3}textarea{min-height:160px}footer{padding-bottom:24px}
+</style>
+<main><header><h2>حمود / إدارة المشاريع</h2><a href="/">الموقع ↗</a></header>
+<p id="status" role="status"></p>
+<form id="login"><h2>دخول صاحب الموقع</h2><label>البريد الإلكتروني<input type="email" id="email" required autocomplete="username" dir="ltr"></label><label>كلمة مرور حساب الموقع<input id="pass" type="password" required autocomplete="current-password" dir="ltr"></label><button class="primary">دخول</button></form>
+<div id="editor" hidden>
+<nav><a href="https://supabase.com/dashboard/project/vbtnshafykocfootqvaz/explorer/notebook/ed20d923-bf23-4415-a953-fc96fb63269d" target="_blank" rel="noopener">إحصائيات الروابط</a><button id="out">خروج</button></nav>
+<section><label>اختار مشروع<select id="brand"></select></label><nav><button id="new">+ مشروع جديد</button><button id="remove" class="danger">حذف المشروع من العرض</button></nav></section>
+<form id="edit">
+<label>اسم المشروع<input id="client" maxlength="90" required dir="auto"></label><label>الاسم بالعربي<input id="ar" maxlength="95"></label>
+<label>المجال<select id="sector"><option value="healthcare">طبي وتجميل</option><option value="automotive">سيارات</option><option value="education">تعليم</option><option value="realestate">عقارات</option><option value="other">أخرى</option></select></label>
+<label>السوق<select id="market"><option value="Egypt">مصر</option><option value="Saudi Arabia">السعودية</option><option value="Dubai, UAE">دبي - الإمارات</option></select></label>
+<hr><nav><h3>تصميمات المشروع</h3><button id="add" type="button">+ تصميم جديد</button></nav><div id="list"></div>
+<img id="preview" alt="معاينة التصميم" hidden>
+<label>صورة التصميم (JPG أو PNG أو WebP حتى 5 ميجا)<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>العنوان<input id="title" dir="auto" required maxlength="240"></label>
+<label>العنوان الإنجليزي (اختياري)<input id="eng" dir="ltr" maxlength="240"></label>
+<label>الكابشن<textarea id="caption" dir="auto" maxlength="16000"></textarea></label>
+<p>الحفظ بينشر بيانات المشروع والتصميم المفتوح. احفظ قبل ما تختار تصميم تاني.</p>
+<nav><button class="primary">حفظ ونشر</button><button type="button" id="del" class="danger">حذف التصميم من العرض</button></nav>
+</form></div><footer>الصور المنشورة عامة. حذف التصميم بيشيله من الموقع وبيحتفظ بالصورة في التخزين.</footer></main>
+<script src="/manage.js"></script></html>
