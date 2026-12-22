@@ -3471,18 +3471,57 @@ document.addEventListener('DOMContentLoaded',()=>{mark();document.fonts.ready.th
 <div class="creative-eyebrow"><span class="live-dot"></span> <span class="only-ar" data-site-heading="hero_intro_ar" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(1)&gt;span:nth-of-type(2)"></span><span class="only-en" data-site-heading="hero_intro_en" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(1)&gt;span:nth-of-type(3)">INDEPENDENT CREATIVE PORTFOLIO • CAIRO, EGYPT</span><span class="creative-star" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(1)&gt;span:nth-of-type(4)"></span> 2026</div>
 <div class="creative-kicker" data-site-heading="hero_kicker">CONTENT <span data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(2)&gt;span:nth-of-type(1)">✳</span> STRATEGY <span data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(2)&gt;span:nth-of-type(2)">✳</span> COPYWRITING</div>
 <h1 class="creative-statement only-en" data-site-heading="hero_en" style="font-size: 153.6px;" data-studio-resize-managed="1" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;h1:nth-of-type(1)">WORDS<br><em data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;h1:nth-of-type(1)&gt;em:nth-of-type(1)">THAT</em> <span class="outline-word" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;h1:nth-of-type(1)&gt;span:nth-of-type(1)">WORK.</span></h1>
-<h1 id="stopHook" class="creative-statement creative-arabic only-ar"><span data-pf-live-skip>إيه اللي خلاك تقف هنا؟</span><span data-pf-live-skip class="answer">هو ده بالظبط شغلي.</span></h1>
+<article class="only-ar" id="ideaMachine" dir="rtl">
+<h1 aria-label="فكرة، كلمة، تأثير" id="ideaSlots">
+<span class="ideaWindow" aria-hidden="true"><b data-pf-live-skip>فكرة</b></span>
+<span class="ideaWindow" aria-hidden="true"><b data-pf-live-skip>كلمة</b></span>
+<span class="ideaWindow" aria-hidden="true"><b data-pf-live-skip>تأثير</b></span>
+</h1>
+<button type="button" id="ideaReplay" data-pf-live-skip hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 2v6h-6"/></svg>لفّها تاني</button>
+</article>
 <style>
-html body #heroSection h1#stopHook{animation:none!important;opacity:1!important;visibility:visible!important;text-align:center!important;font:800 clamp(19px,5.65vw,72px)/1.6 Alexandria,Cairo,sans-serif!important;letter-spacing:0!important;margin:24px auto!important;width:100%;text-wrap:balance}
-#stopHook span{display:block}
-#stopHook .answer{color:#6842c5;margin-top:.12em}
-.dark #stopHook .answer{color:#c6acff}
-@media(prefers-reduced-motion:no-preference){
-#stopHook .answer{animation:hookReveal .48s 2s backwards}
-body:has(#bootIntro:not(.done)) #stopHook .answer{animation-play-state:paused}
-@keyframes hookReveal{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
-}
+#ideaMachine{width:min(100%,800px);margin:clamp(14px,3vw,38px) auto 0;text-align:center;container-type:inline-size}
+html body #heroSection #ideaSlots{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6%;padding:3% 4%;background:linear-gradient(164deg,#9670fa,#613aca 44%,#38217d);border:1px solid #5c37ba;box-shadow:0 1.4cqw 0 #39217e,0 3.5cqw 6cqw -2cqw #49249550,inset 0 2px 2px #fff8;border-radius:6cqw;margin:0!important;font:800 7.6cqw/1 Alexandria,Cairo,sans-serif!important;letter-spacing:0!important;direction:rtl;color:#271a49}
+#ideaSlots::before,#ideaSlots::after{content:"";position:absolute;top:50%;transform:translateY(-50%);border-block:1.6cqw solid transparent}
+#ideaSlots::before{right:.45%;border-right:2.4cqw solid #ff94c6}
+#ideaSlots::after{left:.45%;border-left:2.4cqw solid #ff94c6}
+#ideaSlots .ideaWindow{overflow:hidden;position:relative;display:block;height:2.65em;background:linear-gradient(#c5bedf,#fcfbff 23%,white 53%,#f6f2ff 78%,#bab2dc);border-radius:3cqw;box-shadow:0 0 0 1px #36237188,inset 0 1.1cqw 1.5cqw -.7cqw #32225780,0 1px 0 #fff9}
+#ideaSlots .ideaWindow:nth-child(2){color:#6940ca}
+#ideaSlots .ideaWindow:last-child{color:#b42b72}
+#ideaSlots b{display:grid;place-items:center;height:2.65em;line-height:1.5;font:inherit;white-space:nowrap}
+#ideaSlots .track{display:block}
+#ideaReplay:not([hidden]){display:inline-flex;gap:7px;align-items:center;justify-content:center;margin-top:clamp(14px,4cqw,26px);color:#5834ad;font:800 clamp(13px,3cqw,16px)/1.6 Cairo,sans-serif;min-height:42px;padding:5px 14px;border-radius:24px;background:transparent;cursor:pointer}
+.dark #ideaReplay:not([hidden]){color:#e1ccff}
+#ideaReplay:hover{background:#9670fa17}
+#ideaReplay:focus-visible{outline:2px solid currentColor}
+#ideaReplay:disabled{opacity:.65;cursor:default}
 </style>
+<script>
+(()=>{
+const machine=document.getElementById('ideaMachine'),btn=document.getElementById('ideaReplay'),quiet=matchMedia('(prefers-reduced-motion:reduce)');
+const strips=[...machine.querySelectorAll('.ideaWindow')].map((slot,i)=>{
+ const end=slot.firstElementChild,track=document.createElement('span');track.className='track';
+ const words=['حملة','صوت','هوك','قصة','نص','براند','صورة','إعلان','جملة','مشهد'];
+ for(let j=0;j<11+i*4;j++){const item=end.cloneNode(false);item.textContent=words[(j+i*3)%words.length];track.append(item)}
+ track.append(end);slot.append(track);track.style.transform='translateY('+(-100+100/track.childElementCount)+'%)';return track
+});
+let running=[];
+function spin(){
+ if(btn.disabled||quiet.matches||!machine.offsetWidth)return;
+ btn.disabled=true;
+ running=strips.map((track,i)=>{
+ const last=-100+100/track.childElementCount;
+ return track.animate([{transform:'translateY(0)',easing:'cubic-bezier(.28,.01,.25,1)'},{transform:'translateY('+(last-.55)+'%)',offset:.9,easing:'ease-out'},{transform:'translateY('+last+'%)'}],{duration:1240+i*420})
+ });
+ Promise.allSettled(running.map(a=>a.finished)).then(()=>{running=[];btn.disabled=false})
+}
+function mode(){btn.hidden=quiet.matches;if(quiet.matches)running.forEach(a=>a.cancel())}
+if(!Element.prototype.animate)return;
+mode();quiet.addEventListener('change',mode);btn.onclick=spin;
+function start(){const intro=document.getElementById('bootIntro');if(intro){const observer=new MutationObserver(()=>{if(!intro.isConnected){observer.disconnect();spin()}});observer.observe(intro.parentNode,{childList:true})}else spin()}
+document.addEventListener('DOMContentLoaded',start,{once:true});
+})();
+</script>
 <div class="creative-bottom"><div><p class="creative-identity" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(1)&gt;p:nth-of-type(1)">ABDELRAHMAN HAMOUD <span data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(1)&gt;p:nth-of-type(1)&gt;span:nth-of-type(1)">↗</span></p><p class="creative-descriptor only-en" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(1)&gt;p:nth-of-type(2)">Content Creator / Copywriter / Content Strategist</p><p class="creative-descriptor only-ar" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(1)&gt;p:nth-of-type(3)">صانع محتوى / كاتب إعلاني / استراتيجي محتوى</p></div><div class="creative-banner-actions"><button class="nav-jump-btn creative-primary" data-nav="creativeProjectsSection" type="button"><span class="only-ar" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(2)&gt;button:nth-of-type(1)&gt;span:nth-of-type(1)">اكتشف أعمالي</span><span class="only-en" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(2)&gt;button:nth-of-type(1)&gt;span:nth-of-type(2)">EXPLORE MY WORK</span> <span data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(2)&gt;button:nth-of-type(1)&gt;span:nth-of-type(3)">↗</span></button><button class="creative-secondary" onclick="document.getElementById('openContactModalBtn').click()" type="button"><span class="only-ar" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(2)&gt;button:nth-of-type(2)&gt;span:nth-of-type(1)">خلينا نتكلم</span><span class="only-en" data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(3)&gt;div:nth-of-type(2)&gt;button:nth-of-type(2)&gt;span:nth-of-type(2)">LET'S TALK</span></button></div></div>
 <div class="creative-side-note">SCROLL TO EXPLORE <span data-pf-live-key="heroSection::div:nth-of-type(1)&gt;div:nth-of-type(4)&gt;div:nth-of-type(4)&gt;span:nth-of-type(1)">↓</span></div>
 </div>
