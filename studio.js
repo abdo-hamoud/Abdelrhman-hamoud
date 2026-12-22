@@ -37,19 +37,9 @@ const clone=logos.cloneNode(false);clone.setAttribute('aria-hidden','true');rail
 function repeat(){clone.replaceChildren(...[...logos.children].map(x=>x.cloneNode(true)))}
 new MutationObserver(repeat).observe(logos,{subtree:true,childList:true,attributes:true});repeat();
 let stop=button(rail,'Ⅱ',()=>{const paused=rail.classList.toggle('paused');stop.textContent=paused?'▶':'Ⅱ';stop.setAttribute('aria-pressed',String(paused))});stop.setAttribute('aria-label','إيقاف أو تشغيل الحركة / Pause or resume');
-const examples=[['cms_1794920858217','عروض العناية بالبشرة في عيادة د. ندى','Just got paid? Time for a little pampering at Dr. Nada’s clinic.','Skincare offers at Dr. Nada’s clinic'],['hp_1','الأكل والتوتر ممكن يأثروا على القولون العصبي','It’s not just food that can trigger IBS.','Food and stress may affect IBS'],['surg_1','فرط التعرق وتأثيره على الثقة بالنفس','Excess sweating goes beyond embarrassment. It can affect your confidence.','How excessive sweating affects confidence']].filter(a=>posts.some(p=>p.id===a[0]));
-const compare=add(head.parentNode,'div','hookLab');$('creativeProjectsGrid').after(compare);compare.hidden=!examples.length;
-let at=0;
-function hooks(){if(!examples.length)return;
-compare.replaceChildren();const [id,before,afterEn,beforeEn]=examples[at],p=posts.find(p=>p.id===id);
-const top=add(compare,'div','kitRow');add(top,'h3','',t('من الجملة للهوك','From brief to hook'));button(top,t('مثال تاني ←','Next example →'),()=>{at=(at+1)%examples.length;hooks()});
-const row=add(compare,'div','pair');for(const [label,value] of [[t('قبل · صياغة للتوضيح','Before · illustrative'),t(before,beforeEn)],[t('بعد · من الكابشن','After · adapted from Arabic'),t(p.copy.split(/[\n\v]/)[0],afterEn)]]){
- const box=add(row,'div');add(box,'small','',label);add(box,'p','',value)}
- add(compare,'a','',t('شوف التصميم والكابشن ↗','See the original post ↗')).href='/?design='+encodeURIComponent(id)+(en()?'&lang=en':'')
-}
 const pdf=button($('shareSet'),'PDF',()=>pickPDF());
 const qr=add($('shareSet'),'a','kitButton');qr.href='/hamoud-qr.png';qr.download='Hamoud-QR.png';
-function localize(){pdf.textContent=t('اختار مشاريع للـ PDF','Build a PDF');qr.textContent=t('تحميل QR ↓','Download QR ↓');hooks()}
+function localize(){pdf.textContent=t('اختار مشاريع للـ PDF','Build a PDF');qr.textContent=t('تحميل QR ↓','Download QR ↓')}
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});localize();
 window.pickPDF=()=>{
  const dialog=add(document.body,'dialog','pickDialog');dialog.onclose=()=>dialog.remove();
