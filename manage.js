@@ -77,7 +77,6 @@ function remove(all){
  run(()=>save(next,keep?client:next[0]?.client||'',undefined,data.PUBLIC_BRANDS.filter(b=>keep||b.client!==client)))
 }
 $('remove').onclick=()=>remove(true);$('del').onclick=()=>remove(false)
-$('desktop').href=URL.createObjectURL(new Blob(['[InternetShortcut]\r\nURL='+location.origin+'/manage.html\r\n'],{type:'application/octet-stream'}));
 let mode='',index=-1,chosen;
 const frame=$('sitePreview');
 const tabs=[...document.querySelectorAll('[data-mode]')];
