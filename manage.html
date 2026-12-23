@@ -10,6 +10,12 @@ main{max-width:1120px;padding:clamp(12px,3vw,30px)}button:hover{border-color:#63
 #customList strong{flex:1;min-width:100px}
 #dLang{width:auto}#sample:empty{display:none}#selectedText{min-height:88px}
 #desktop{font-size:14px}#login{box-shadow:0 18px 56px #47277712}
+#device{width:96vw;max-width:1450px;border:0;border-radius:18px;background:#f7f5fe}#device::backdrop{background:#171125ac}#deviceFrame{display:block;margin:12px auto;border:0;height:74vh}
+#editor input[type=checkbox]{display:inline;width:auto}#accent{height:48px}
+#orderList>div,#historyList>div,#namedLinks>div,#numbers>div{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:9px 0;padding:10px;background:#f6f4ff;border-radius:12px}
+#editor strong{flex:1;overflow-wrap:anywhere}#orderList>div{cursor:grab}
+#tagClients{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px}
+#editor form nav{margin-top:16px}
 </style><link rel="stylesheet" href="/sections.css">
 <main><header><h2>حمود / إدارة الموقع</h2><a href="/" target="_blank" rel="noopener">الموقع ↗</a></header>
 <details open style="text-align:center"><summary style="cursor:pointer;color:#633bbb">فتح اللوحة من سطح المكتب</summary>
@@ -20,10 +26,28 @@ main{max-width:1120px;padding:clamp(12px,3vw,30px)}button:hover{border-color:#63
 <form id="login"><h2>دخول صاحب الموقع</h2><label>البريد الإلكتروني<input type="email" id="email" required autocomplete="username" dir="ltr"></label><label>كلمة مرور حساب الموقع<input id="pass" type="password" required autocomplete="current-password" dir="ltr"></label><button class="primary">دخول</button></form>
 <div id="editor" hidden>
 <nav><a href="https://supabase.com/dashboard/project/vbtnshafykocfootqvaz/explorer/notebook/ed20d923-bf23-4415-a953-fc96fb63269d" target="_blank" rel="noopener">إحصائيات الروابط</a><a href="https://supabase.com/dashboard/project/vbtnshafykocfootqvaz/explorer/notebook/b6698a6e-f2d2-4223-905a-1b94b67be532" target="_blank" rel="noopener">تفاعلات التصميمات</a><button id="out">خروج</button></nav>
-<nav id="modes"><button data-mode="sections">الأقسام والفيديوهات</button><button data-mode="direct">تعديل مباشر</button><button data-mode="projects">المشاريع والتصميمات</button></nav>
+<section id="draftFlag" hidden>بتعدّل نسخة مسودة. «حفظ ونشر» بينشر النسخة بالكامل. <button id="exitDraft">رجوع للمنشور</button></section><nav id="modes"><button data-mode="sections">الأقسام والفيديوهات</button><button data-mode="direct">تعديل مباشر</button><button data-mode="projects">المشاريع والتصميمات</button><button data-mode="appearance">شكل الموقع</button><button data-mode="versions">المسودات والإصدارات</button><button data-mode="stats">الإحصائيات والروابط</button></nav>
+<form id="appearance" hidden>
+<h2>شكل الموقع وترتيب الأقسام</h2>
+<label>الخط<select id="typeface"><option value="">الخطوط الأصلية</option><option>Cairo</option><option>Alexandria</option><option>Tahoma</option><option>Arial</option></select></label>
+<label>لون الأزرار والعناصر البارزة<input type="color" id="accent" value="#633bbb"></label>
+<label><input type="checkbox" id="useAccent"> تطبيق اللون المختار</label>
+<h3>ترتيب الصفحة</h3><p>اسحب القسم لمكانه أو استخدم الأسهم. الأقسام اللي من غير محتوى بتفضل مخفية.</p>
+<div id="orderList"></div><nav><button class="primary">حفظ ونشر</button></nav>
+</form>
+<section id="versions" hidden><h2>المسودة والإصدارات</h2>
+<p>المسودة خاصة بحساب الإدارة، وحفظ مسودة جديدة بيستبدل القديمة. الاسترجاع بيشمل المحتوى والإعدادات من وقت تفعيل الميزة. ملفات الموقع البرمجية منفصلة.</p>
+<div id="historyList"></div></section>
+<section id="stats" hidden><h2>آخر ٧ أيام بما فيها النهارده</h2><div id="numbers"></div>
+<h3>لينك مخصّص لشركة</h3><p>الاسم هيظهر ليك بس. عدد الفتحات بيخص اللينك حتى لو اتبعت لحد تاني.</p>
+<label>اسم الشركة أو وصف الرابط<input id="tagName" maxlength="90"></label>
+<label>لغة اللينك<select id="tagLang"><option value="ar">العربية</option><option value="en">English</option></select></label>
+<div id="tagClients"></div><button class="primary" id="tagCreate">إنشاء لينك</button>
+<div id="namedLinks"></div></section>
+<dialog id="device"><nav><button id="smallView">موبايل</button><button id="wideView">كمبيوتر</button><button id="endView">إغلاق</button></nav><div style="overflow:auto"><iframe id="deviceFrame" title="معاينة قبل النشر" sandbox="allow-scripts allow-same-origin"></iframe></div></dialog>
 <div id="sections" hidden>
 <section><nav><h2>أقسام الموقع</h2><button id="createSection" class="primary">+ قسم جديد</button></nav>
-<p>الأقسام الجديدة بتظهر قبل «تواصل» بالترتيب اللي تختاره. أي تعديل بيتنشر لما تدوس حفظ ونشر.</p>
+<p>رتّب الأقسام مع باقي الصفحة من تبويب «شكل الموقع». أي تعديل بيتنشر لما تدوس حفظ ونشر.</p>
 <div id="customList"></div></section>
 <form id="sectionEdit" hidden>
 <h3>محتوى القسم</h3>
@@ -31,9 +55,10 @@ main{max-width:1120px;padding:clamp(12px,3vw,30px)}button:hover{border-color:#63
 <label>الاسم بالإنجليزي<input id="sEn" maxlength="120" dir="ltr"></label>
 <label>وصف أو محتوى القسم<textarea id="sBody" maxlength="6000" dir="auto"></textarea></label>
 <label>المحتوى بالإنجليزي<textarea id="sBodyEn" maxlength="6000" dir="ltr"></textarea></label>
+<label>رفع فيديو عام من الجهاز (MP4 أو WebM حتى 50 ميجا)<input type="file" id="uploadVideo" accept="video/mp4,video/webm"></label><button type="button" id="pushVideo">رفع وإضافة الرابط</button><p>الفيديو المرفوع متاح لأي حد معاه رابطه حتى لو القسم مسودة.</p>
 <label>روابط الفيديوهات، كل رابط في سطر (اختياري)<textarea id="sLinks" dir="ltr" placeholder="https://youtu.be/…"></textarea></label>
 <p>يوتيوب وVimeo وروابط MP4 وWebM المباشرة بتشتغل هنا لو المصدر بيسمح. الريلز وباقي الروابط بتفتح في صفحة جديدة. استخدم روابط عامة تبدأ بـ https://.</p>
-<label>مكانه بين الأقسام المضافة<select id="sOrder"></select></label>
+<label>ترتيب مبدئي قبل تخصيص الصفحة<select id="sOrder"></select></label>
 <label>العرض<select id="sState"><option value="visible">ظاهر للزوار</option><option value="hidden">مخفي من العرض</option></select></label>
 <p>المحتوى المخفي متاح في بيانات الصفحة. ما تضيفش بيانات خاصة. لو سبت الترجمة فاضية هيظهر النص العربي.</p>
 <nav><button type="button" id="previewSection">معاينة</button><button class="primary">حفظ ونشر</button><button type="button" id="discardSection">إلغاء</button><button class="danger" type="button" id="deleteSection">حذف القسم</button></nav>
@@ -48,6 +73,7 @@ main{max-width:1120px;padding:clamp(12px,3vw,30px)}button:hover{border-color:#63
 <label>اسم المشروع<input id="client" maxlength="90" required dir="auto"></label><label>الاسم بالعربي<input id="ar" maxlength="95"></label>
 <label>المجال<select id="sector"><option value="healthcare">طبي وتجميل</option><option value="automotive">سيارات</option><option value="education">تعليم</option><option value="realestate">عقارات</option><option value="other">أخرى</option></select></label>
 <label>السوق<select id="market"><option value="Egypt">مصر</option><option value="Saudi Arabia">السعودية</option><option value="Dubai, UAE">دبي - الإمارات</option></select></label>
+<details><summary>جدولة عرض المشروع بالكامل</summary><p>بتوقيت جهازك عند تحميل الصفحة. سيب الحقول فاضية للعرض الدائم. الجدولة بتنظم العرض فقط، استخدم المسودة للمحتوى الخاص.</p><label>بداية الظهور<input type="datetime-local" id="starts"></label><label>إخفاء تلقائي<input type="datetime-local" id="ends"></label></details>
 <hr><nav><h3>تصميمات المشروع</h3><button id="add" type="button">+ تصميم جديد</button></nav><div id="list"></div>
 <img id="preview" alt="معاينة التصميم" hidden>
 <label>صورة التصميم (JPG أو PNG أو WebP حتى 5 ميجا)<input id="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -57,4 +83,4 @@ main{max-width:1120px;padding:clamp(12px,3vw,30px)}button:hover{border-color:#63
 <p>الحفظ بينشر بيانات المشروع والتصميم المفتوح. احفظ قبل ما تختار تصميم تاني.</p>
 <nav><button class="primary">حفظ ونشر</button><button type="button" id="del" class="danger">حذف التصميم من العرض</button></nav>
 </form></div></div><footer>الصور المنشورة عامة. حذف التصميم بيشيله من الموقع وبيحتفظ بالصورة في التخزين.</footer></main>
-<script src="/sections.js"></script><script src="/manage.js"></script></html>
+<script src="/sections.js"></script><script data-editor src="/portfolio-sync.js"></script><script src="/manage.js"></script></html>

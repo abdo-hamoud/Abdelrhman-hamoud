@@ -43,7 +43,7 @@ function quickPage(){
  const groups=requested.map(c=>posts.filter(p=>p.client===c)).filter(group=>group.length);
  const scoped=requested.length>0;
  function quickUrl(english){
-  const url=new URL('/',location.origin);url.searchParams.set('quick','1');
+  const url=new URL('/',location.origin);url.searchParams.set('quick','1');if(params.has('hr'))url.searchParams.set('hr','1');
   if(english)url.searchParams.set('lang','en');
   requested.forEach(c=>url.searchParams.append('client',c));return url.href
  }
