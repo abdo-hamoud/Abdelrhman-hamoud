@@ -39,13 +39,35 @@ function applySelection(){
 }
 function quickPage(){
  const q=$('quickPage');q.hidden=false;document.documentElement.classList.add('quick');
- const works=['cvo_1','aura_3','cms_1794920858217','mind_4','cue_4','hp_5'].map(id=>posts.find(p=>p.id===id)).filter(Boolean);
- const slides=works.map(p=>({img:p.img,title:(en()?p.titleEn:p.title)||p.title,copy:portfolioText.copy(p),dir:'auto',id:p.id}));
+ const requested=[...new Set(params.getAll('client'))];
+ const groups=requested.map(c=>posts.filter(p=>p.client===c)).filter(group=>group.length);
+ const scoped=requested.length>0;
+ function quickUrl(english){
+  const url=new URL('/',location.origin);url.searchParams.set('quick','1');
+  if(english)url.searchParams.set('lang','en');
+  requested.forEach(c=>url.searchParams.append('client',c));return url.href
+ }
+ if(scoped){
+  const grid=$('qWork'),heading=grid.previousElementSibling;
+  heading.textContent=t('مشاريع اخترتها لك','Projects selected for you');
+  grid.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,132px),1fr))';
+  grid.style.maxWidth=Math.min(1000,groups.length*236||236)+'px';
+  const actions=q.querySelector('.quickActions');actions.after(heading);heading.after(grid);
+  if(groups.length<requested.length){
+   const note=document.createElement('p');note.textContent=t('في مشاريع مبقتش متاحة. تقدر تشوف باقي الشغل في الموقع الكامل.','Some projects are no longer available. Visit the full site for more work.');heading.after(note)
+  }
+
+ }
+ const works=scoped?groups.map(g=>g[0]):['cvo_1','aura_3','cms_1794920858217','mind_4','cue_4','hp_5'].map(id=>posts.find(p=>p.id===id)).filter(Boolean);
+ const slidesFor=list=>list.map(p=>({img:p.img,title:(en()?p.titleEn:p.title)||p.title,copy:portfolioText.copy(p),dir:'auto',id:p.id}));
  works.forEach((p,i)=>{
- const b=document.createElement('button'),im=new Image();im.src=p.img;im.alt=portfolioText.title(p)||'';b.append(im,document.createTextNode(portfolioText.name(p.client).split(' - ')[0]));b.onclick=()=>{window.quickSlides(slides,i,b);chime();eventLog('project',p.client)};$('qWork').append(b)
+ const b=document.createElement('button'),im=new Image();im.src=p.img;im.alt=portfolioText.title(p)||'';const title=scoped?(en()?portfolioText.name(p.client):p.clientAr||p.client):portfolioText.name(p.client).split(' - ')[0];
+ b.append(im,document.createTextNode(title));
+ if(scoped){const count=document.createElement('small');count.textContent=t('عرض التصميمات','View designs')+' ('+groups[i].length+')';b.append(count)}
+ b.onclick=()=>{window.quickSlides(slidesFor(scoped?groups[i]:works),scoped?0:i,b);chime();eventLog('project',p.client)};$('qWork').append(b)
  });
- $('fullSite').href=addr();$('qLang').href=en()?'/?quick=1':'/?quick=1&lang=en';
- on('shareQuick','click',e=>copy(e.currentTarget,addr({quick:1})))
+ $('fullSite').href=addr();$('qLang').href=quickUrl(!en());
+ on('shareQuick','click',e=>copy(e.currentTarget,quickUrl(en())))
 }
 function zoomInit(){
  const stage=$('zoomStage'),image=$('pfGalleryImage'),points=new Map();

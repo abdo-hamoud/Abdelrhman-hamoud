@@ -39,16 +39,32 @@ new MutationObserver(repeat).observe(logos,{subtree:true,childList:true,attribut
 let stop=button(rail,'Ⅱ',()=>{const paused=rail.classList.toggle('paused');stop.textContent=paused?'▶':'Ⅱ';stop.setAttribute('aria-pressed',String(paused))});stop.setAttribute('aria-label','إيقاف أو تشغيل الحركة / Pause or resume');
 const pdf=button($('shareSet'),'PDF',()=>pickPDF());
 const qr=add($('shareSet'),'a','kitButton');qr.href='/hamoud-qr.png';qr.download='Hamoud-QR.png';
-function localize(){pdf.textContent=t('اختار مشاريع للـ PDF','Build a PDF');qr.textContent=t('تحميل QR ↓','Download QR ↓')}
+function localize(){pdf.textContent=t('لينك مخصّص أو PDF','Custom link or PDF');qr.textContent=t('تحميل QR ↓','Download QR ↓')}
 new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});localize();
 window.pickPDF=()=>{
  const dialog=add(document.body,'dialog','pickDialog');dialog.onclose=()=>dialog.remove();
  const top=add(dialog,'div','kitRow');add(top,'h3','',t('اختار مشاريعك','Select projects'));button(top,'×',()=>dialog.close());
- add(dialog,'p','',t('كل تصميم مع الكابشن. اختار «حفظ كـ PDF» في نافذة الطباعة.','Each design includes its copy. Choose Save as PDF when printing.'));
+ add(dialog,'p','',t('اختار المشاريع اللي عايز تبعتها في لينك واحد، أو احفظ التصميمات بالكابشنات كـ PDF.','Share these projects in one link or save the designs and captions as a PDF.'));
  const list=add(dialog,'div','pickList');
  const checks=brands.map(c=>{let label=add(list,'label'),box=add(label,'input');box.type='checkbox';box.value=c;box.checked=[...document.querySelectorAll('.creative-project-card')].some(el=>el.dataset.layoutProject===encodeURIComponent(c));label.append(document.createTextNode(portfolioText.name(c)));return box});
  const line=add(dialog,'div','kitRow');button(line,t('الكل / إلغاء','All / none'),()=>{const v=!checks.every(b=>b.checked);checks.forEach(b=>b.checked=v);count()});
- const submit=button(line,'',async()=>{
+ const selectedProjects=()=>checks.filter(x=>x.checked).map(x=>x.value);
+ const link=()=>{
+  const url=new URL('/',location.origin);url.searchParams.set('quick','1');
+  if(en())url.searchParams.set('lang','en');
+  selectedProjects().forEach(c=>url.searchParams.append('client',c));
+  return url.href
+ };
+ const preview=add(line,'a','kitButton',t('معاينة ↗','Preview ↗'));preview.target='_blank';preview.rel='noopener';
+ const actions=add(dialog,'div','kitRow');actions.style.marginTop='12px';
+ const share=button(actions,t('نسخ اللينك','Copy link'),async()=>{
+  const url=shareURL(link());
+  try{await navigator.clipboard.writeText(url);notice.textContent=t('اتنسخ لينك المشاريع اللي اخترتها ✓','Project link copied ✓')}
+  catch{prompt(t('انسخ الرابط','Copy link'),url)}
+ });
+ share.classList.add('mainAction');
+ const notice=add(dialog,'small');notice.setAttribute('role','status');
+ const submit=button(actions,'',async()=>{
  const selected=posts.filter(p=>checks.some(b=>b.checked&&b.value===p.client));
  submit.disabled=true;submit.textContent=t('جاري تجهيز الصور…','Preparing images…');
  const frame=add(document.body,'iframe','printFrame');frame.title='Portfolio PDF';const doc=frame.contentDocument;doc.title='Abdelrhman Hamoud Portfolio';
@@ -57,6 +73,6 @@ window.pickPDF=()=>{
  try{await Promise.all([...doc.images].map(i=>i.decode()));frame.contentWindow.onafterprint=()=>setTimeout(()=>frame.remove(),1000);frame.contentWindow.print();dialog.close()}
  catch{frame.remove();add(dialog,'p','',t('صورة محمّلتش. جرّب تاني أو غيّر الاختيارات.','An image failed to load. Retry or change your selection.'));count()}
  });submit.classList.add('mainAction');
- function count(){let n=checks.filter(x=>x.checked).length;submit.disabled=!n;submit.textContent=t('حفظ PDF','Save PDF')+' ('+n+')'}list.onchange=count;count();dialog.showModal()
+ function count(){let n=checks.filter(x=>x.checked).length;notice.textContent='';share.disabled=submit.disabled=!n;if(n)preview.href=link();else preview.removeAttribute('href');submit.textContent=t('حفظ PDF','Save PDF')+' ('+n+')'}list.onchange=count;count();dialog.showModal()
 };
 })();
